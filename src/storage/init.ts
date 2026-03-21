@@ -1,3 +1,4 @@
+import "../load-env";
 import { initTopicHistory } from "./topic-history";
 
 await initTopicHistory();

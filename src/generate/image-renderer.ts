@@ -1,306 +1,128 @@
+import puppeteer from "puppeteer";
 import fs from "fs/promises";
 import path from "path";
-import satori from "satori";
-import { Resvg } from "@resvg/resvg-js";
-import type { CarouselSlide } from "../create/carousel-writer";
-import { AGENT_CONFIG } from "../config";
 
-let interRegular: ArrayBuffer | undefined;
-let interBold: ArrayBuffer | undefined;
-let jetbrainsMono: ArrayBuffer | undefined;
-
-function toArrayBuffer(buf: Buffer): ArrayBuffer {
-  // Buffer.buffer is typed as ArrayBuffer | SharedArrayBuffer; Satori accepts ArrayBuffer.
-  return buf.buffer
-    .slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
-}
-
-async function loadFonts(): Promise<void> {
-  if (interRegular && interBold && jetbrainsMono) return;
-
-  const fontsDir = path.join(process.cwd(), "fonts");
-  const interRegularPath = path.join(fontsDir, "Inter-Regular.ttf");
-  const interBoldPath = path.join(fontsDir, "Inter-Bold.ttf");
-  const jetBrainsMonoPath = path.join(
-    fontsDir,
-    "JetBrainsMono-Regular.ttf"
-  );
-
-  interRegular = toArrayBuffer(
-    await fs.readFile(interRegularPath).catch(() => {
-      throw new Error(
-        `Missing font file: ${interRegularPath}. Workflow should download fonts.`
-      );
-    })
-  );
-  interBold = toArrayBuffer(await fs.readFile(interBoldPath));
-  jetbrainsMono = toArrayBuffer(await fs.readFile(jetBrainsMonoPath));
-}
-
-function buildSlideJSX(
-  slide: CarouselSlide
-): any {
-  const { colors } = AGENT_CONFIG.carousel;
-  const W = AGENT_CONFIG.carousel.imageWidth;
-  const H = AGENT_CONFIG.carousel.imageHeight;
-
-  if (slide.type === "hook") {
-    return {
-      type: "div",
-      props: {
-        style: {
-          width: "100%",
-          height: "100%",
-          background: `linear-gradient(135deg, ${colors.primary}, ${colors.secondary})`,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "80px",
-        },
-        children: [
-          slide.emoji
-            ? {
-                type: "div",
-                props: {
-                  style: { fontSize: "64px", marginBottom: "24px" },
-                  children: slide.emoji,
-                },
-              }
-            : null,
-          {
-            type: "div",
-            props: {
-              style: {
-                fontSize: "52px",
-                fontWeight: 700,
-                color: colors.text,
-                textAlign: "center",
-                lineHeight: 1.3,
-              },
-              children: slide.heading,
-            },
-          },
-        ].filter(Boolean),
-      },
-    };
-  }
-
-  if (slide.type === "code") {
-    return {
-      type: "div",
-      props: {
-        style: {
-          width: "100%",
-          height: "100%",
-          background: colors.primary,
-          display: "flex",
-          flexDirection: "column",
-          padding: "80px",
-          gap: "32px",
-        },
-        children: [
-          {
-            type: "div",
-            props: {
-              style: {
-                fontSize: "36px",
-                fontWeight: 700,
-                color: colors.accent,
-              },
-              children: slide.heading,
-            },
-          },
-          slide.body
-            ? {
-                type: "div",
-                props: {
-                  style: {
-                    fontSize: "24px",
-                    color: colors.muted,
-                    lineHeight: 1.5,
-                  },
-                  children: slide.body,
-                },
-              }
-            : null,
-          slide.codeSnippet
-            ? {
-                type: "div",
-                props: {
-                  style: {
-                    background: "#1a1a2e",
-                    borderRadius: "16px",
-                    padding: "32px",
-                    fontFamily: "JetBrains Mono",
-                    fontSize: "22px",
-                    color: colors.code,
-                    lineHeight: 1.8,
-                    border: `1px solid ${colors.secondary}`,
-                    whiteSpace: "pre-wrap",
-                  },
-                  children: slide.codeSnippet,
-                },
-              }
-            : null,
-        ].filter(Boolean),
-      },
-    };
-  }
-
-  if (slide.type === "cta") {
-    return {
-      type: "div",
-      props: {
-        style: {
-          width: "100%",
-          height: "100%",
-          background: `linear-gradient(135deg, ${colors.primary}, #1a1a3e)`,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "80px",
-          gap: "24px",
-        },
-        children: [
-          {
-            type: "div",
-            props: {
-              style: {
-                fontSize: "44px",
-                fontWeight: 700,
-                color: colors.text,
-                textAlign: "center",
-              },
-              children: "Found this helpful?",
-            },
-          },
-          {
-            type: "div",
-            props: {
-              style: {
-                fontSize: "28px",
-                color: colors.accent,
-                textAlign: "center",
-                lineHeight: 1.6,
-                whiteSpace: "pre-wrap",
-              },
-              children:
-                `Follow ${AGENT_CONFIG.handle}\n` +
-                `Save for later\n` +
-                `Share with a dev friend`,
-            },
-          },
-        ],
-      },
-    };
-  }
-
-  // Default: content slide
-  return {
-    type: "div",
-    props: {
-      style: {
-        width: "100%",
-        height: "100%",
-        background: colors.primary,
-        display: "flex",
-        flexDirection: "column",
-        padding: "80px",
-        justifyContent: "center",
-        gap: "28px",
-      },
-      children: [
-        {
-          type: "div",
-          props: {
-            style: { display: "flex", alignItems: "center", gap: "16px" },
-            children: [
-              slide.emoji
-                ? {
-                    type: "div",
-                    props: { style: { fontSize: "40px" }, children: slide.emoji },
-                  }
-                : null,
-              {
-                type: "div",
-                props: {
-                  style: {
-                    fontSize: "40px",
-                    fontWeight: 700,
-                    color: colors.text,
-                    lineHeight: 1.3,
-                  },
-                  children: slide.heading,
-                },
-              },
-            ].filter(Boolean),
-          },
-        },
-        slide.body
-          ? {
-              type: "div",
-              props: {
-                style: {
-                  fontSize: "28px",
-                  color: colors.muted,
-                  lineHeight: 1.6,
-                  whiteSpace: "pre-wrap",
-                },
-                children: slide.body,
-              },
-            }
-          : null,
-      ].filter(Boolean),
-    },
-  };
-}
-
-async function renderSlideToImage(slide: CarouselSlide): Promise<Buffer> {
-  await loadFonts();
-  const { colors } = AGENT_CONFIG.carousel;
-  const W = AGENT_CONFIG.carousel.imageWidth;
-  const H = AGENT_CONFIG.carousel.imageHeight;
-
-  const slideJSX = buildSlideJSX(slide);
-  const svg = await satori(slideJSX, {
-    width: W,
-    height: H,
-    fonts: [
-      {
-        name: AGENT_CONFIG.carousel.fonts.body,
-        data: interRegular!,
-        weight: 400,
-        style: "normal",
-      },
-      {
-        name: AGENT_CONFIG.carousel.fonts.body,
-        data: interBold!,
-        weight: 700,
-        style: "normal",
-      },
-      {
-        name: AGENT_CONFIG.carousel.fonts.code,
-        data: jetbrainsMono!,
-        weight: 400,
-        style: "normal",
-      },
+export async function renderToImage(html: string, outputPath?: string): Promise<Buffer> {
+  const browser = await puppeteer.launch({
+    headless: true,
+    args: [
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-gpu",
+      "--disable-dev-shm-usage",
     ],
+    executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
   });
 
-  const resvg = new Resvg(svg as any, {
-    fitTo: { mode: "width", value: W },
-  });
+  try {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1080, height: 1080, deviceScaleFactor: 1 });
 
-  return Buffer.from(resvg.render().asPng());
-}
+    const fullHTML = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1080px; overflow: hidden; font-family: 'Inter', -apple-system, sans-serif; }
+</style>
+</head>
+<body>${html}</body>
+</html>`;
 
-export async function renderAllSlides(slides: CarouselSlide[]): Promise<Buffer[]> {
-  const images: Buffer[] = [];
-  for (const slide of slides) {
-    images.push(await renderSlideToImage(slide));
+    // "networkidle0" often never resolves with Google Fonts (long-lived connections).
+    await page.setContent(fullHTML, { waitUntil: "load", timeout: 60_000 });
+    await new Promise((r) => setTimeout(r, 1200));
+
+    const screenshot = await page.screenshot({
+      type: "png",
+      clip: { x: 0, y: 0, width: 1080, height: 1080 },
+    });
+
+    const buffer = Buffer.from(screenshot);
+
+    if (outputPath) {
+      await fs.mkdir(path.dirname(outputPath), { recursive: true });
+      await fs.writeFile(outputPath, buffer);
+    }
+
+    return buffer;
+  } finally {
+    await browser.close();
   }
-  return images;
 }
 
+const REEL_W = 1080;
+const REEL_H = 1920;
+const REEL_FONT_WAIT_MS = 1200;
+
+/**
+ * Renders vertical reel HTML fragments (from `reelFrames`) to PNGs — one browser session.
+ */
+export async function renderReelFramesToDir(
+  fragments: string[],
+  outputDir: string,
+  namePrefix = "reel-frame"
+): Promise<void> {
+  if (fragments.length === 0) return;
+
+  await fs.mkdir(outputDir, { recursive: true });
+
+  const browser = await puppeteer.launch({
+    headless: true,
+    args: [
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-gpu",
+      "--disable-dev-shm-usage",
+    ],
+    executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
+  });
+
+  try {
+    const page = await browser.newPage();
+    await page.setViewport({
+      width: REEL_W,
+      height: REEL_H,
+      deviceScaleFactor: 1,
+    });
+
+    for (let i = 0; i < fragments.length; i++) {
+      const fullHTML = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: ${REEL_W}px; height: ${REEL_H}px; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; background: #FAFAF8; }
+</style>
+</head>
+<body>${fragments[i]}</body>
+</html>`;
+
+      await page.setContent(fullHTML, { waitUntil: "load", timeout: 60_000 });
+      await new Promise((r) => setTimeout(r, REEL_FONT_WAIT_MS));
+
+      const outPath = path.join(outputDir, `${namePrefix}-${i}.png`);
+      const screenshot = await page.screenshot({
+        type: "png",
+        clip: { x: 0, y: 0, width: REEL_W, height: REEL_H },
+      });
+      await fs.writeFile(outPath, Buffer.from(screenshot));
+    }
+
+    await page.close();
+  } finally {
+    await browser.close();
+  }
+}
+
+export async function previewDiagram(html: string): Promise<string> {
+  const outputPath = path.join(process.cwd(), "preview", `preview-${Date.now()}.png`);
+  await renderToImage(html, outputPath);
+  // eslint-disable-next-line no-console
+  console.log(`Preview saved: ${outputPath}`);
+  return outputPath;
+}

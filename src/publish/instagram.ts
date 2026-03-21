@@ -10,7 +10,7 @@ export type { IPublishProvider, PublishResult } from "./providers/types";
  *
  * Usage:
  *   const publisher = getPublishProvider();
- *   await publisher.publishCarousel(urls, caption);
+ *   await publisher.publishSingleImage(url, caption);
  *
  * Switch providers by changing one env var:
  *   PUBLISH_PROVIDER=late   -> uses Late.dev (default, easier setup)

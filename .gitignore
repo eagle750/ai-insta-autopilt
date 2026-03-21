@@ -1,5 +1,12 @@
 node_modules/
 output/
+preview/
 fonts/
+tmp-reel-*/
+tmp-reel-gemini-*/
 .env.agent
+
+# Optional reel music beds (keep README.md tracked)
+assets/music/**
+!assets/music/README.md
 

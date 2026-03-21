@@ -1,4 +1,4 @@
-import { AGENT_CONFIG, type ContentType } from "../config";
+import { AGENT_CONFIG, type PostingSlot } from "../config";
 import { logger } from "../utils/logger";
 
 function getHHMMInTimezone(timeZone: string, date = new Date()): string {
@@ -11,15 +11,13 @@ function getHHMMInTimezone(timeZone: string, date = new Date()): string {
   return dtf.format(date);
 }
 
-export function resolveSlotFromNow(now = new Date()): {
-  slotIndex: number;
-  type: ContentType;
-} {
+/** Resolved posting slot (format = single | carousel | reel). */
+export function resolveSlotFromNow(now = new Date()): PostingSlot {
   const envSlot = process.env.POSTING_SLOT;
   if (envSlot) {
     const slotIndex = Number(envSlot);
     const slot = AGENT_CONFIG.postingSlots.find((s) => s.index === slotIndex);
-    if (slot) return { slotIndex, type: slot.type };
+    if (slot) return slot;
     throw new Error(`Invalid POSTING_SLOT=${envSlot}`);
   }
 
@@ -34,9 +32,8 @@ export function resolveSlotFromNow(now = new Date()): {
       nowHHMM,
       fallback: fallback.time,
     });
-    return { slotIndex: fallback.index, type: fallback.type };
+    return fallback;
   }
 
-  return { slotIndex: slot.index, type: slot.type };
+  return slot;
 }
-
