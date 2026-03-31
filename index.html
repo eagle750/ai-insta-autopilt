@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Insta Autopilot UI</title>
+    <style>
+      body { font-family: Inter, Arial, sans-serif; margin: 0; background: #f6f7fb; color: #1f2937; }
+      .wrap { max-width: 860px; margin: 24px auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 22px; }
+      h1 { margin: 0 0 8px; font-size: 24px; }
+      p { color: #4b5563; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #374151; }
+      input, select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 10px; }
+      .full { grid-column: 1 / -1; }
+      .row { margin-top: 14px; }
+      button { border: 0; background: #2563eb; color: #fff; padding: 11px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+      .secondary { background: #111827; }
+      pre { white-space: pre-wrap; background: #0f172a; color: #d1fae5; border-radius: 10px; padding: 12px; font-size: 12px; }
+      .hint { font-size: 12px; color: #6b7280; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Instagram Autopilot Control Panel</h1>
+      <p>Choose post type, optional briefs/topic overrides, and run now or create a Vercel Cron URL.</p>
+
+      <div class="grid row">
+        <div>
+          <label for="postType">Post Type</label>
+          <select id="postType">
+            <option value="single">Single Post</option>
+            <option value="carousel" selected>Carousel</option>
+            <option value="reel">Reel</option>
+            <option value="story">Story Only</option>
+          </select>
+        </div>
+        <div>
+          <label for="carouselSlides">Carousel Slides (1-8)</label>
+          <input id="carouselSlides" type="number" min="1" max="8" placeholder="e.g. 6" />
+        </div>
+        <div class="full">
+          <label for="forceTopic">Force Topic (optional)</label>
+          <input id="forceTopic" placeholder="e.g. 9 AI architecture blocks" />
+        </div>
+        <div class="full">
+          <label for="carouselBriefFile">Carousel/Single Brief File (optional)</label>
+          <input id="carouselBriefFile" placeholder="assets/briefs/ai-architecture-9-grid-text-dense-single.txt" />
+        </div>
+        <div class="full">
+          <label for="reelBriefFile">Reel Brief File (optional)</label>
+          <input id="reelBriefFile" placeholder="assets/briefs/learning-ai-day-4-reel.txt" />
+        </div>
+        <div>
+          <label for="reelRenderer">Reel Renderer</label>
+          <select id="reelRenderer">
+            <option value="">default</option>
+            <option value="gemini">gemini</option>
+            <option value="puppeteer">puppeteer</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="postNowBtn">Post Now (dispatch workflow)</button>
+      </div>
+      <p id="status" class="hint"></p>
+
+      <hr class="row" />
+      <h3>Schedule this in Vercel Cron</h3>
+      <p class="hint">Pick a cron expression, generate a URL, then add that path to Vercel Cron Jobs.</p>
+      <div class="grid row">
+        <div>
+          <label for="cronExpr">Cron Expression</label>
+          <input id="cronExpr" value="30 7 * * *" />
+        </div>
+        <div>
+          <label for="baseUrl">Base URL</label>
+          <input id="baseUrl" placeholder="https://your-vercel-app.vercel.app" />
+        </div>
+      </div>
+      <div class="row">
+        <button class="secondary" id="generateCronBtn">Generate Cron Path</button>
+      </div>
+      <pre id="cronOut">No cron generated yet.</pre>
+    </div>
+
+    <script>
+      const el = (id) => document.getElementById(id);
+      const payload = () => ({
+        postType: el("postType").value,
+        carouselSlides: el("carouselSlides").value,
+        forceTopic: el("forceTopic").value,
+        carouselBriefFile: el("carouselBriefFile").value,
+        reelBriefFile: el("reelBriefFile").value,
+        reelRenderer: el("reelRenderer").value,
+      });
+
+      el("postNowBtn").addEventListener("click", async () => {
+        el("status").textContent = "Dispatching workflow...";
+        const res = await fetch("/api/post-now", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload()),
+        });
+        const data = await res.json();
+        el("status").textContent = data.ok
+          ? "Workflow dispatched. Check GitHub Actions."
+          : "Dispatch failed: " + (data.error || "Unknown error");
+      });
+
+      el("generateCronBtn").addEventListener("click", () => {
+        const p = new URLSearchParams(payload());
+        p.set("token", "<CRON_SECRET>");
+        const base = (el("baseUrl").value || "https://your-vercel-app.vercel.app").replace(/\/$/, "");
+        const path = `/api/cron-run?${p.toString()}`;
+        const out = {
+          vercelCron: { schedule: el("cronExpr").value, path },
+          fullUrl: base + path,
+        };
+        el("cronOut").textContent = JSON.stringify(out, null, 2);
+      });
+    </script>
+  </body>
+</html>

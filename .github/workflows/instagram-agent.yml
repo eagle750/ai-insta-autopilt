@@ -9,6 +9,41 @@ on:
     # 19:00 IST  = 13:30 UTC
     - cron: "30 13 * * *"
   workflow_dispatch:
+    inputs:
+      posting_slot:
+        description: "Slot index to run (0 single, 1 carousel, 2 reel)"
+        required: false
+        type: choice
+        default: "1"
+        options:
+          - "0"
+          - "1"
+          - "2"
+      story_only:
+        description: "Publish only Instagram Story"
+        required: false
+        type: boolean
+        default: false
+      carousel_slides:
+        description: "Carousel slides override (1-8)"
+        required: false
+        default: ""
+      force_topic:
+        description: "Optional forced topic"
+        required: false
+        default: ""
+      carousel_brief_file:
+        description: "Optional brief path for single/carousel"
+        required: false
+        default: ""
+      reel_brief_file:
+        description: "Optional brief path for reel"
+        required: false
+        default: ""
+      reel_renderer:
+        description: "Reel renderer override (gemini|puppeteer)"
+        required: false
+        default: ""
 
 jobs:
   run-agent:
@@ -60,4 +95,11 @@ jobs:
           R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           POSTING_TIMEZONE: Asia/Kolkata
+          POSTING_SLOT: ${{ github.event.inputs.posting_slot }}
+          STORY_ONLY: ${{ github.event.inputs.story_only }}
+          GEMINI_CAROUSEL_SLIDES: ${{ github.event.inputs.carousel_slides }}
+          FORCE_TOPIC: ${{ github.event.inputs.force_topic }}
+          CAROUSEL_BRIEF_FILE: ${{ github.event.inputs.carousel_brief_file }}
+          REEL_BRIEF_FILE: ${{ github.event.inputs.reel_brief_file }}
+          REEL_RENDERER: ${{ github.event.inputs.reel_renderer }}
         run: npx tsx src/index.ts

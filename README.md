@@ -87,3 +87,35 @@ From repo root (where `package.json` lives):
 ## GitHub Actions
 
 `.github/workflows/instagram-agent.yml` installs **ffmpeg**, OS libs for headless Chrome, runs `npm install`, then **`npx puppeteer browsers install chrome`**, then `npx tsx src/index.ts`. Override Chrome with **`PUPPETEER_EXECUTABLE_PATH`** if needed.
+
+## Vercel UI (Post Type + Scheduling)
+
+This repo now includes a lightweight control panel at `/` (`index.html`) for:
+- selecting **single / carousel / reel / story**
+- optional **brief files**, **topic override**, **carousel slides**, **reel renderer**
+- **Post Now** (dispatches GitHub `workflow_dispatch`)
+- generating a **Vercel Cron path** for scheduled runs
+
+### Required Vercel env vars
+- `GITHUB_WORKFLOW_TOKEN` — GitHub PAT with Actions workflow dispatch permission
+- `GITHUB_REPO` — `owner/repo` (example: `eagle750/ai-insta-autopilt`)
+- `GITHUB_WORKFLOW_FILE` — optional, default `instagram-agent.yml`
+- `GITHUB_WORKFLOW_REF` — optional, default `main`
+- `CRON_SECRET` — secret token used by `/api/cron-run`
+
+### Deploy to Vercel
+1. Import this repo in Vercel.
+2. Set the env vars above in Vercel Project Settings.
+3. Deploy.
+4. Open `/` and use **Post Now** to trigger a run.
+5. For schedules, generate a cron path from the UI and add it in Vercel Cron Jobs.
+
+### Workflow dispatch inputs
+`instagram-agent.yml` now accepts `workflow_dispatch` inputs:
+- `posting_slot`
+- `story_only`
+- `carousel_slides`
+- `force_topic`
+- `carousel_brief_file`
+- `reel_brief_file`
+- `reel_renderer`
