@@ -39,6 +39,26 @@ export async function dispatchWorkflow(inputs) {
   return { ok: true };
 }
 
+async function dispatchWorker(inputs) {
+  const url = process.env.WORKER_WEBHOOK_URL;
+  if (!url) throw new Error("Missing WORKER_WEBHOOK_URL");
+  const token = process.env.WORKER_WEBHOOK_TOKEN || "";
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      "User-Agent": "ai-insta-autopilot-ui",
+    },
+    body: JSON.stringify({ inputs, source: "vercel-ui" }),
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Worker dispatch failed (${res.status}): ${text}`);
+  }
+  return { ok: true };
+}
+
 export function normalizeDispatchPayload(raw = {}) {
   const postType = String(raw.postType || "carousel");
   const slotMap = { single: "0", carousel: "1", reel: "2", story: "0" };
@@ -56,4 +76,14 @@ export function normalizeDispatchPayload(raw = {}) {
     reel_brief_file: String(raw.reelBriefFile || ""),
     reel_renderer: String(raw.reelRenderer || ""),
   };
+}
+
+export async function dispatchRun(raw = {}) {
+  const inputs = normalizeDispatchPayload(raw);
+  if (process.env.WORKER_WEBHOOK_URL?.trim()) {
+    await dispatchWorker(inputs);
+    return { mode: "worker", inputs };
+  }
+  await dispatchWorkflow(inputs);
+  return { mode: "github", inputs };
 }

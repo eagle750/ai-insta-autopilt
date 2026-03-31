@@ -103,6 +103,21 @@ This repo now includes a lightweight control panel at `/` (`index.html`) for:
 - `GITHUB_WORKFLOW_REF` — optional, default `main`
 - `CRON_SECRET` — secret token used by `/api/cron-run`
 
+### Optional: no GitHub Actions (worker mode)
+If GitHub Actions billing/limits block runs, point Vercel to a worker service instead.
+
+- Set in Vercel:
+  - `WORKER_WEBHOOK_URL` — e.g. `https://your-worker.up.railway.app/run`
+  - `WORKER_WEBHOOK_TOKEN` — bearer token for worker auth
+  - `CRON_SECRET` — still used for `/api/cron-run`
+- Keep GitHub vars unset; API will auto-use worker mode when `WORKER_WEBHOOK_URL` is present.
+
+Worker service in this repo:
+- start command: `npm run worker:start`
+- endpoint: `POST /run` with payload `{ "inputs": { ... } }` (same workflow-style inputs)
+- auth: set `WORKER_RUNNER_TOKEN` in worker env, and same value as Vercel `WORKER_WEBHOOK_TOKEN`
+- healthcheck: `GET /health`
+
 ### Deploy to Vercel
 1. Import this repo in Vercel.
 2. Set the env vars above in Vercel Project Settings.

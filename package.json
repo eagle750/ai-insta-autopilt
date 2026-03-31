@@ -13,6 +13,7 @@
     "video:long-plan": "tsx src/long-video/plan-long-video.ts",
     "video:long-generate": "tsx src/long-video/generate-long-video.ts",
     "video:one-segment": "tsx src/long-video/one-segment-demo.ts",
+    "worker:start": "tsx src/worker-runner.ts",
     "init-db": "tsx src/storage/init.ts",
     "publish:pending": "tsx src/approve-pending-publish.ts",
     "prompt:qc": "tsx src/scan-image-prompt.ts"
