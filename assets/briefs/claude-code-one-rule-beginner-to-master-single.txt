@@ -1,0 +1,84 @@
+MANDATORY SINGLE INFOGRAPHIC BRIEF — ONE RULE TO MASTER CLAUDE CODE
+
+Create one square 1:1 Instagram infographic. Light bento panels, no people, no fake logos.
+
+CRITICAL FOR IMAGE MODEL (read first):
+- **Use ≥94% of the canvas:** stack **full-width horizontal bands** top-to-bottom (hero compact, then panels 1–5 as separate bands). **Forbidden:** empty top or bottom third, floating one card on blank background, oversized margins. Optional **right rail** of small keyword chips to eat whitespace.
+- **Short lines only** on the graphic: ≤7 words per line. One idea per line. No long paragraphs in any panel.
+- **Panel titles must look nothing alike** — do not place two titles that both start with "When" or "From" next to each other.
+- Every string below must appear **verbatim** on canvas with **correct spelling**.
+
+NON-NEGOTIABLE:
+- Outer margin ≤~20px; the square must look **crowded with useful structure**, not airy.
+- No hex color codes as visible characters.
+- No "Slide" labels.
+
+HERO (top):
+- Eyebrow: CLAUDE CODE
+- Main: THE ONE RULE
+- Rule line (one line): Never ship a diff you would not approve on a teammate PR.
+- Sub (two short lines max):
+  Line 1: Beginners chase speed.
+  Line 2: Masters chase judgment — then speed compounds.
+
+PANEL 1 — title exactly: WHY THIS RULE EXISTS
+- Claude Code moves fast.
+- It can touch many files at once.
+- Fast without review means bugs and debt.
+- You own the merge — not the prompt.
+- Treat output like a junior branch.
+- If you cannot explain it in one sentence, scope is too big.
+
+PANEL 2 — left column title: STUCK IN BEGINNER MODE
+- Accepts giant diffs in one click.
+- Skips tests just this once.
+- Works on main for speed.
+- Pastes errors without paths.
+- Chases vibes not criteria.
+
+PANEL 2 — right column title: MASTER MODE SAME TOOL
+- Reviews every hunk slowly.
+- Runs build lint tests first.
+- Small branches small commits.
+- Gives error path and expected fix.
+- Defines done before prompting.
+
+PANEL 3 — title exactly: THE MASTERY LOOP
+- Plain English outcome first.
+- Agent plans you cut scope.
+- Read every diff line by line.
+- Run tests lint build after edits.
+- Small commit honest message.
+- Repeat daily trust the loop.
+
+PANEL 4 — title exactly: TIMELINE FIRST MONTH
+- Day one tiny fix green tests.
+- Week one add CLAUDE.md file.
+- Week two debug with full errors.
+- Month one add Skills and MCP.
+
+PANEL 5 — title exactly: RISKS IF YOU SKIP REVIEW
+- Silent bugs reach production.
+- Secrets leak into chats or logs.
+- Dependency bloat you never vetted.
+- Team lore it works on my laptop.
+
+BOTTOM STRIP:
+- Left: Save this. Pin the rule above your desk.
+- Right: account handle small muted.
+
+VISUAL HINTS:
+- Panels 4 and 5 must be **separate horizontal bands** or **far apart** — never one gold bar mixing timeline text with risk text.
+- Left align all body lines.
+
+SUGGESTED_CAPTION:
+There is really only one rule that separates Claude Code beginners from people who level up fast:
+
+If you would not approve it on someone else's pull request, do not accept it from the agent.
+
+Everything else — CLAUDE.md, Skills, MCP, tighter prompts — sits on top of that habit. Speed without review is how smart people ship dumb bugs.
+
+What is the last diff you almost merged without reading?
+
+SUGGESTED_HASHTAGS:
+#ClaudeCode #Anthropic #AI #Coding #SoftwareEngineering #CodeReview #Developer #Programming #DevTips #LearnToCode #BuildInPublic #TechDecoded #DeveloperProductivity

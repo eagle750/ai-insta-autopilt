@@ -1,0 +1,15 @@
+Topic: **Claude Code** — Anthropic’s AI coding agent (terminal + editor workflow).
+
+Teach beginners in **5 swipes** (exact order):
+
+1) **What it is** — Not a generic chat tab: an **agent** that lives next to your repo. It can read files, propose edits, run shell commands, and iterate — like a pair programmer that actually touches your codebase.
+
+2) **How it works** — You describe the outcome in plain English (“add OAuth”, “fix this test”). It **plans**, **edits diffs**, runs **tests / build / lint** in the terminal, and you **review** before accepting. Mention working inside a **project folder** (context = your files).
+
+3) **GitHub & workflow** — Open a **cloned repo**, work on a **branch**, implement features, and prep **commits / PR-ready diffs**. Say: connect your usual Git host (e.g. GitHub) in your normal flow — Claude Code works **on local files** that you push from your machine (no magic cloud claim; keep accurate).
+
+4) **Debug loop** — Paste **errors** or point at **failing tests**; it **traces** stack traces, suggests **patches**, re-runs commands. Emphasize **fast iteration**: red → green.
+
+5) **Plugins & extensions** — **Skills**, **MCP** (tools), project **CLAUDE.md** / rules — optional **plugins** or integrations so the agent uses **your** APIs, docs, and linters. One line: customize behavior without rewriting everything.
+
+Visual hints for the video frames (for image generation): fake **IDE screenshot** (file tree + diff), **terminal** with command output, **Git branch / PR** diagram, **debug console** strip, **plugin/tool** icons row.

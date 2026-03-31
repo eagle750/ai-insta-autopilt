@@ -1,0 +1,101 @@
+GPT-5.4 — LIGHT EDITORIAL THEME ONLY (warm off-white background, white/light cards, soft shadows, charcoal text, accents indigo/coral/teal). No dark neon backgrounds.
+
+CRITICAL OUTPUT RULES:
+- Make this a **dense educational carousel** for builders and operators.
+- Fill the frame with structured content (multiple cards, mini diagrams, short bullets, icons). Avoid empty regions.
+- Do **not** render any slide-number text anywhere (no "Slide 1/7", no "1/7", no counters).
+- Do not print raw hex color strings or random code fragments.
+- Spelling and grammar must be clean.
+
+SLIDE 1/7 — What GPT-5.4 changes for teams
+- Title: "GPT-5.4: FROM CHATBOT TO WORK ENGINE"
+- Subtitle: "How builders can leverage it in real workflows"
+- Main layout: 3-column capability map
+  1) "Reasoning depth" — better multi-step decisions
+  2) "Tool use" — calls APIs, search, code tools
+  3) "Delivery" — usable outputs in product format
+- Bottom strip: "Think systems, not single prompts"
+- Handle @tech_decoded_daily
+
+SLIDE 2/7 — Feature: stronger reasoning
+- Title: "1) STRONGER REASONING, FEWER RETRIES"
+- Left card: "What improved" with bullets:
+  - multi-step planning
+  - better constraint handling
+  - fewer logic slips
+- Right card: "How to leverage it" with bullets:
+  - give objective + constraints + success criteria
+  - ask for explicit plan before final answer
+  - validate with quick test cases
+- Footer line: "Prompt like a spec, not a question"
+- Handle @tech_decoded_daily
+
+SLIDE 3/7 — Feature: longer context discipline
+- Title: "2) LONG CONTEXT, BUT CURATE INPUT"
+- Top row: "Good context" vs "Noisy context" comparison cards
+- Middle panel: "Leverage pattern"
+  - include only relevant docs
+  - chunk by feature/domain
+  - attach acceptance criteria
+- Bottom caution pill: "More tokens does not mean better answers by default"
+- Handle @tech_decoded_daily
+
+SLIDE 4/7 — Feature: tool calling + integrations
+- Title: "3) TOOL CALLING = REAL AUTOMATION"
+- Diagram: User request -> GPT-5.4 planner -> Tools/API -> Structured result -> Final response
+- Side checklist: "Leverage it safely"
+  - schema-validated arguments
+  - permission-scoped tools
+  - retries + error handling
+- Bottom line: "Model decides, your system executes"
+- Handle @tech_decoded_daily
+
+SLIDE 5/7 — Feature: coding and debug workflows
+- Title: "4) SHIP FASTER WITH CODE + DEBUG LOOPS"
+- Left mock panel: "Build flow"
+  - read codebase
+  - draft patch
+  - run tests/lint
+  - iterate to green
+- Right mock panel: "Debug flow"
+  - paste stack trace
+  - isolate failing path
+  - propose minimal fix
+  - rerun verification
+- Footer: "Use AI as an implementation partner, not blind autopilot"
+- Handle @tech_decoded_daily
+
+SLIDE 6/7 — Feature: multimodal + product UX
+- Title: "5) MULTIMODAL INPUTS, BETTER USER EXPERIENCE"
+- Three cards:
+  1) "Text + image understanding"
+  2) "Document and screenshot assistance"
+  3) "Consistent structured outputs"
+- Right sidebar: "Leverage in product"
+  - support workflows
+  - onboarding assistants
+  - internal knowledge copilots
+- Bottom strip: "Design UX around clarity, speed, and trust"
+- Handle @tech_decoded_daily
+
+SLIDE 7/7 — Implementation playbook
+- Title: "HOW TO LEVERAGE GPT-5.4 THIS WEEK"
+- 2x3 grid checklist:
+  - pick one high-friction workflow
+  - define measurable success metric
+  - add tool layer + guardrails
+  - run evaluation set before launch
+  - monitor latency/cost/quality
+  - iterate weekly from user feedback
+- Final CTA pill: "Save this and build one workflow end-to-end"
+- Handle @tech_decoded_daily
+
+SUGGESTED_CAPTION:
+GPT-5.4 is most useful when you treat it as a **workflow engine**, not just a chat window.
+
+This carousel shows the practical features and exactly how to leverage them: reasoning, context discipline, tool calling, coding loops, multimodal UX, and rollout playbook.
+
+If you are building with AI this quarter, save this and apply one section today.
+
+SUGGESTED_HASHTAGS:
+#GPT54 #AIEngineering #LLMOps #AIAutomation #DeveloperTools #PromptEngineering #AgenticAI #TechArchitecture #BuildInPublic #ProductEngineering

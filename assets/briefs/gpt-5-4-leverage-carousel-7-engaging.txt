@@ -1,0 +1,105 @@
+GPT-5.4 — LIGHT EDITORIAL THEME ONLY (warm off-white background, white/light cards, soft shadows, charcoal text, accents indigo/coral/teal). High visual variety. No dark neon mode.
+
+CRITICAL ENGAGEMENT RULES:
+- Every slide must be **content-dense** (target >=90% useful visual fill): multiple cards, mini-diagrams, icon rows, short bullets, comparison chips, and clear visual hierarchy.
+- No slide-number text anywhere (no "Slide 1/7", no "1/7", no counters).
+- No random code fragments or hex values printed.
+- Spelling must be clean.
+- Add visual variety: at least one portrait-led hero frame, one comparison grid, one flow diagram, one checklist dashboard.
+
+SLIDE 1/7 — Hook + face + stakes
+- Headline: "GPT-5.4 JUST CHANGED HOW TEAMS BUILD"
+- Subhead: "From prompting to production workflows"
+- Visual:
+  - Hero portrait of Sam Altman on one side (clean editorial crop, realistic, professional lighting).
+  - On the other side: "What changed for builders" 4-card stack:
+    1) Better reasoning
+    2) Stronger tool use
+    3) More reliable outputs
+    4) Faster iteration loops
+- Bottom strip: "If you build with AI, this matters now"
+- Handle @tech_decoded_daily
+
+SLIDE 2/7 — Feature breakdown matrix
+- Headline: "THE FEATURE STACK (PRACTICAL VIEW)"
+- 2x3 matrix cards with concise bullets:
+  1) Reasoning depth — handles multi-step tasks
+  2) Long-context handling — better document workflows
+  3) Tool orchestration — API + function calls
+  4) Code generation/refactor support
+  5) Structured output reliability
+  6) Better instruction following
+- Right sidebar: "Leverage tip: map feature -> workflow, not hype"
+- Handle @tech_decoded_daily
+
+SLIDE 3/7 — Reasoning + context with examples
+- Headline: "1) REASONING + CONTEXT: HOW TO ACTUALLY USE IT"
+- Left: "Bad prompt" vs "Good prompt spec" comparison cards.
+- Middle: mini pipeline "Goal -> Constraints -> Acceptance tests -> Output format"
+- Right: micro examples:
+  - PRD summary
+  - bug triage
+  - migration plan
+- Bottom line: "Give objective + constraints + test criteria"
+- Handle @tech_decoded_daily
+
+SLIDE 4/7 — Tool-calling architecture (visual heavy)
+- Headline: "2) TOOL CALLING = AUTOMATION LAYER"
+- Diagram with labeled blocks:
+  User request -> GPT-5.4 planner -> Tool router -> APIs/DB/Search -> Validator -> Final answer
+- Include mini error paths:
+  - timeout -> retry
+  - invalid args -> schema reject
+  - permission denied -> fallback
+- Side checklist:
+  - strict schemas
+  - scoped permissions
+  - audit logs
+- Handle @tech_decoded_daily
+
+SLIDE 5/7 — Code + debug workflow (screenshot style)
+- Headline: "3) CODE + DEBUG LOOPS THAT SAVE HOURS"
+- Split mock screenshot layout:
+  - Left: editor pane with diff-style blocks
+  - Right top: terminal with test run + lint
+  - Right bottom: issue card "Root cause -> patch -> verify"
+- Bullet ribbon:
+  - reproduce fast
+  - patch small
+  - rerun tests
+  - ship confidently
+- Handle @tech_decoded_daily
+
+SLIDE 6/7 — Where users can leverage this immediately
+- Headline: "4) WHERE TO LEVERAGE GPT-5.4 THIS WEEK"
+- 3-column card set:
+  1) Product teams — support copilots, onboarding assistants
+  2) Engineering teams — incident summaries, refactors, internal tooling
+  3) Ops/CS teams — runbooks, ticket triage, knowledge retrieval
+- Add "Before -> After" mini strips for each column
+- Bottom CTA strip: "Pick one workflow and measure impact in 7 days"
+- Handle @tech_decoded_daily
+
+SLIDE 7/7 — Execution playbook + save CTA
+- Headline: "IMPLEMENTATION PLAYBOOK (NO HYPE)"
+- Dense checklist dashboard (2x4 chips):
+  - choose one pain point
+  - define baseline metric
+  - add prompt + tool schema
+  - build eval set
+  - stage rollout
+  - monitor quality/cost/latency
+  - close feedback loop
+  - iterate weekly
+- Final pill: "Save this. Build one flow end-to-end."
+- Handle @tech_decoded_daily
+
+SUGGESTED_CAPTION:
+Most people still use frontier models like a chat box. The real unlock is using GPT-5.4 as a **workflow layer**: reasoning, tools, code loops, and measurable delivery.
+
+This carousel gives you the practical map — feature by feature, with where to apply it this week.
+
+Save this and ship one high-friction workflow end-to-end.
+
+SUGGESTED_HASHTAGS:
+#GPT54 #AIEngineering #LLMOps #AIAutomation #PromptEngineering #DeveloperTools #ProductEngineering #BuildInPublic #TechLeadership #AgenticAI

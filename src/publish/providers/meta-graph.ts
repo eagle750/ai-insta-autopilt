@@ -158,6 +158,47 @@ export class MetaGraphProvider implements IPublishProvider {
     };
   }
 
+  async publishStory(mediaUrl: string, mediaType: "image" | "video"): Promise<PublishResult> {
+    const body: Record<string, string> = {
+      media_type: "STORIES",
+      access_token: this.accessToken,
+    };
+    if (mediaType === "video") {
+      body.video_url = mediaUrl;
+    } else {
+      body.image_url = mediaUrl;
+    }
+
+    const containerRes = await fetch(`${GRAPH_API}/${this.accountId}/media`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const containerData = await containerRes.json();
+
+    if (!containerData.id) {
+      throw new Error(`Failed to create story container: ${JSON.stringify(containerData)}`);
+    }
+
+    await this.waitForMediaReady(containerData.id, mediaType === "video" ? 60 : 30);
+
+    const publishRes = await fetch(`${GRAPH_API}/${this.accountId}/media_publish`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        creation_id: containerData.id,
+        access_token: this.accessToken,
+      }),
+    });
+    const publishData = await publishRes.json();
+
+    return {
+      id: publishData.id || "",
+      success: !!publishData.id,
+      provider: this.name,
+    };
+  }
+
   private async waitForMediaReady(containerId: string, maxAttempts = 30): Promise<void> {
     for (let i = 0; i < maxAttempts; i++) {
       const res = await fetch(

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sample — hub &amp; spoke bento (1080×1080)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --peach: #f5e6dc;
+      --terra: #c7512f;
+      --terra-dk: #a63f24;
+      --ink: #1a1a1a;
+      --card: #ffffff;
+      --shadow: 0 2px 10px rgba(26, 26, 26, 0.06);
+      --shadow-hub: 0 5px 18px rgba(199, 81, 47, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #2a2826;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      line-height: normal;
+    }
+    .frame {
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      border-radius: 4px;
+      overflow: hidden;
+      line-height: normal;
+    }
+    .artboard {
+      width: 1080px;
+      height: 1080px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .title-strip {
+      flex: 0 0 auto;
+      padding: 6px 14px 2px;
+      text-align: center;
+      z-index: 2;
+    }
+    .title-strip h1 {
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .title-strip .t-plain {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .title-strip .t-brand {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--terra);
+    }
+    .title-strip .subtitle {
+      margin-top: 3px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #5c5855;
+    }
+    /* hub-wrap fills ALL space below title; grid stretches full height; columns space-between cards */
+    .canvas {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 0 10px 42px;
+    }
+    .hub-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hub-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      /* One row fills flex height so side columns can space-between the 4 cards */
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) 78px minmax(0, 1fr);
+      gap: 0 4px;
+      align-items: stretch;
+      justify-items: stretch;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: stretch;
+      min-height: 0;
+      height: 100%;
+      gap: 0;
+    }
+    .col--left {
+      position: relative;
+      padding-left: 10px;
+    }
+    .col--left::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      border-radius: 2px;
+      background: #5a735e;
+      opacity: 0.95;
+    }
+    .col--right {
+      position: relative;
+      padding-right: 10px;
+    }
+    .col--right::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      border-radius: 2px;
+      background: #c7512f;
+      opacity: 0.95;
+    }
+    .hub-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      min-height: 0;
+    }
+    .hub-cell::before,
+    .hub-cell::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 8px;
+      height: 2px;
+      margin-top: -1px;
+      opacity: 0.88;
+    }
+    .hub-cell::before {
+      right: 100%;
+      background: #5a735e;
+    }
+    .hub-cell::after {
+      left: 100%;
+      background: #c7512f;
+    }
+    .hub {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: linear-gradient(160deg, #fff 0%, var(--peach) 100%);
+      box-shadow: var(--shadow-hub);
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hub-mark {
+      font-size: 34px;
+      line-height: 1;
+      color: var(--terra);
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 7px 9px 8px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e0dbd4;
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .ico {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #ede4dc, #dfd5cb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .card h2 {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .card ul {
+      list-style: none;
+      font-size: 10px;
+      font-weight: 600;
+      color: #2a2725;
+      line-height: 1.3;
+    }
+    .card li {
+      padding-left: 10px;
+      position: relative;
+      margin-bottom: 1px;
+    }
+    .card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--terra);
+      opacity: 0.85;
+    }
+    .pro-tip {
+      margin-top: 5px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      font-size: 8.5px;
+      font-weight: 700;
+      line-height: 1.28;
+    }
+    .pro-tip.sage {
+      background: #d5ebe0;
+      color: #143d2a;
+      border: 1px solid #a8cfbb;
+    }
+    .pro-tip.terra {
+      background: #fde9e3;
+      color: var(--terra-dk);
+      border: 1px solid #e4c4b8;
+    }
+    /* Bottom band eats leftover cream; two columns of microcopy + keyword chips */
+    .density-band {
+      flex: 0 0 auto;
+      border: 1px solid #e5e0d8;
+      border-radius: 10px;
+      padding: 8px 10px 9px;
+      background: linear-gradient(180deg, #faf7f2 0%, #f3eee6 100%);
+    }
+    .density-band .lead {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6b6560;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+    .density-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: #3a3633;
+    }
+    .density-cols strong {
+      display: block;
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terra-dk);
+      margin-bottom: 2px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      margin-top: 7px;
+      justify-content: center;
+    }
+    .chip-row span {
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #ddd8cf;
+      color: #4a4642;
+    }
+    .foot {
+      position: absolute;
+      bottom: 6px;
+      left: 10px;
+      right: 10px;
+      z-index: 2;
+      background: var(--ink);
+      color: #f2f0ec;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 8.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .foot span:last-child { color: #9a9590; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="artboard">
+      <header class="title-strip">
+        <h1><span class="t-plain">How to use</span> <span class="t-brand">Claude AI</span></h1>
+        <p class="subtitle">One screen · eight moves · save this</p>
+      </header>
+
+      <div class="canvas">
+        <div class="hub-wrap">
+          <div class="hub-grid">
+            <div class="col col--left">
+              <article class="card">
+                <div class="card-head"><span class="ico">💬</span><h2>Chat</h2></div>
+                <ul>
+                  <li>Ask in plain language</li>
+                  <li>Iterate with follow-ups</li>
+                  <li>State the output shape you want</li>
+                  <li>End with the decision you need</li>
+                </ul>
+                <div class="pro-tip sage">Pro tip: Paste context first, then the task.</div>
+              </article>
+              <article class="card">
+                <div class="card-head"><span class="ico">📁</span><h2>Projects</h2></div>
+                <ul>
+                  <li>Ground on your files</li>
+                  <li>Keep one thread per goal</li>
+                  <li>Rename threads so you can find them</li>
+                  <li>Upload specs before the first big ask</li>
+                </ul>
+                <div class="pro-tip terra">Pro tip: Upload specs &amp; examples early.</div>
+              </article>
+              <article class="card">
+                <div class="card-head"><span class="ico">✦</span><h2>Artifacts</h2></div>
+                <ul>
+                  <li>Side-by-side drafts</li>
+                  <li>Export when it’s ready</li>
+                  <li>Edit inside the artifact, not only chat</li>
+                  <li>Ship tables, code, and long copy from here</li>
+                </ul>
+                <div class="pro-tip sage">Pro tip: Ask for a table or outline first.</div>
+              </article>
+              <article class="card">
+                <div class="card-head"><span class="ico">⚡</span><h2>Shortcuts</h2></div>
+                <ul>
+                  <li>Slash commands &amp; styles</li>
+                  <li>Reuse winning prompts</li>
+                  <li>Keep a paste-ready prompt library</li>
+                  <li>Use /help to discover what exists</li>
+                </ul>
+                <div class="pro-tip terra">Pro tip: Name your best prompts.</div>
+              </article>
+            </div>
+
+            <div class="hub-cell">
+              <div class="hub" aria-hidden="true">
+                <span class="hub-mark">✱</span>
+              </div>
+            </div>
+
+            <div class="col col--right">
+              <article class="card">
+                <div class="card-head"><span class="ico">🧩</span><h2>Skills</h2></div>
+                <ul>
+                  <li>Teach repeatable workflows</li>
+                  <li>Share across chats</li>
+                  <li>Version the skill when the steps change</li>
+                  <li>Test on a toy task before production</li>
+                </ul>
+                <div class="pro-tip sage">Pro tip: One skill = one job.</div>
+              </article>
+              <article class="card">
+                <div class="card-head"><span class="ico">📊</span><h2>Analysis</h2></div>
+                <ul>
+                  <li>Upload CSVs or paste data</li>
+                  <li>Ask for charts in words</li>
+                  <li>Spell out units, time range, and caveats</li>
+                  <li>Ask what would change your conclusion</li>
+                </ul>
+                <div class="pro-tip terra">Pro tip: State units &amp; time range.</div>
+              </article>
+              <article class="card">
+                <div class="card-head"><span class="ico">🖼</span><h2>Vision</h2></div>
+                <ul>
+                  <li>Screenshots &amp; diagrams</li>
+                  <li>“What’s wrong here?” flows</li>
+                  <li>Call out which part to read first</li>
+                  <li>Pair image + goal in one message</li>
+                </ul>
+                <div class="pro-tip sage">Pro tip: Crop to the relevant region.</div>
+              </article>
+              <article class="card">
+                <div class="card-head"><span class="ico">🔒</span><h2>Safe use</h2></div>
+                <ul>
+                  <li>No secrets in prompts</li>
+                  <li>Verify important outputs</li>
+                  <li>Treat answers as drafts, not verdicts</li>
+                  <li>Redact tokens &amp; PII before you paste</li>
+                </ul>
+                <div class="pro-tip terra">Pro tip: Treat AI as a draft partner.</div>
+              </article>
+            </div>
+          </div>
+
+          <section class="density-band" aria-label="At a glance">
+            <p class="lead">At a glance — read once, keep as a checklist</p>
+            <div class="density-cols">
+              <div>
+                <strong>Left rail · gather &amp; ship</strong>
+                Chat loads context; Projects pin sources; Artifacts hold drafts you can export;
+                Shortcuts remove repeat typing. Start every hard task with files + a one-line outcome.
+              </div>
+              <div>
+                <strong>Right rail · scale &amp; guard</strong>
+                Skills encode how <em>you</em> work; Analysis demands honest numbers; Vision turns pixels into instructions;
+                Safe use keeps humans accountable. Never ship legal, medical, or money moves on trust alone.
+              </div>
+            </div>
+            <div class="chip-row">
+              <span>context first</span>
+              <span>one thread = one goal</span>
+              <span>export artifacts</span>
+              <span>prompt library</span>
+              <span>single-purpose skills</span>
+              <span>units + range</span>
+              <span>show the crop</span>
+              <span>verify twice</span>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <span>Sample — not from autopilot</span>
+        <span>@your_handle</span>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

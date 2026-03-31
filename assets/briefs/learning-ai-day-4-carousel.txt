@@ -1,0 +1,68 @@
+Day 4 of Learning AI — Data is the curriculum. LIGHT EDITORIAL THEME (warm off-white, white/light cards, charcoal text, soft indigo / coral / teal accents). **Dense infographic: ≥90% frame fill** per slide — stacked bands, 2-column panels, chip rows, narrow keyword rail where noted. **One primary headline** per slide (no duplicate title stacks / ghosted watermarks).
+
+CRITICAL:
+- **No slide-number text** on any image (no "Slide 1/6", no counters).
+- No raw hex strings as visible labels.
+- Perfect spelling and grammar.
+- **No vertical / rotated-90° text** on left or right edge (models render it mirrored/garbled). Keywords = **horizontal** text in small pills.
+- **No** pre-drawn rows of **empty pill slots** — only as many pills/rows as there are lines of content.
+- **Compact** colored section headers — **not** a huge tinted box with one title line and empty space below inside the box.
+- Handle @tech_decoded_daily small on each slide.
+
+SLIDE 1/6 — Hook (full bleed)
+- Eyebrow: "DAY 4 OF LEARNING AI"
+- Title: "DATA IS THE CURRICULUM"
+- Subtitle: "Models mirror what they’ve seen — not magic truth"
+- **Three** short bullets (≤7 words each): "Training examples shape behavior" · "Biased data → biased outputs" · "Good AI ≈ good data discipline"
+- Row of **4 chips**: examples · labels · cleaning · governance
+- Bottom strip: "Swipe → the full checklist"
+- Handle @tech_decoded_daily
+
+SLIDE 2/6 — Training data
+- Title: "WHAT IS TRAINING DATA?"
+- Left column bullets (5): raw text/images · human labels · ratings · pairs for supervised · bigger corpus ≠ automatically better
+- Right: **mini flow** labeled boxes: "Examples in" → "Training run" → "Weights update" → "Model out"
+- Footer band: "Held-out data tests generalization — not memorization"
+- Handle @tech_decoded_daily
+
+SLIDE 3/6 — GIGO
+- Title: "GARBAGE IN, GARBAGE OUT"
+- **Two main columns only** (fit inside frame — **no** third column spilling off the right edge). Left column header bar text **Bad data** (orange). Right column header bar text **Symptom** (teal). **Six paired rows** (same row height), left | right: messy labels | wrong classifications · wrong classes | poor accuracy · sampling bias | unfair outcomes · blind spots | edge case failures · stale data | degraded performance · drift over time | model decay — spell **bias** and **classifications** correctly
+- Caution callout full width below (dark band, white text): "Quality and documentation beat raw volume"
+- Under the two columns (or below callout), **three small horizontal pills in a row** (not a third column): audit · schema · lineage
+- Handle @tech_decoded_daily
+
+SLIDE 4/6 — Sample vs world
+- Title: "DATA = A SAMPLE, NOT THE WORLD"
+- **Exactly six tiles, 2 rows × 3 columns — every tile has text, spellings exact, no empty tiles:** Row1: **incomplete coverage** | **collector bias** | **historical skew** · Row2: **underrepresented groups** | **labeling mistakes** | **feedback loops amplify errors** — **forbid** empty cells; **forbid** 3×3 with blanks
+- Bottom quote strip (serif, small): "The dataset is a lens — watch the distortion."
+- Handle @tech_decoded_daily
+
+SLIDE 5/6 — Takeaway
+- Title: "GOOD AI WORK IS OFTEN GOOD DATA WORK"
+- **Exactly four cards in a 2×2 grid — each card has a colored header bar + body; no missing header; no duplicate card (four distinct topics):**
+  - **Top-left:** header **Cleaning** · body: fix duplicates · fix outliers
+  - **Top-right:** header **Labeling** · body: clear rubrics · consistent tags
+  - **Bottom-left:** header **Privacy** · body: minimize PII · anonymize data
+  - **Bottom-right:** header **Fairness** · body: test slices · check harms
+- Chip row under grid: dedupe · version · document · review
+- Handle @tech_decoded_daily
+
+SLIDE 6/6 — Save + Day 5 tease
+- Title: "SAVE THIS FRAME"
+- Subtitle: "Tomorrow: algorithm vs model — the recipe vs the cake"
+- Dense recap line: Rules from data: collect → clean → label → train → evaluate → monitor
+- Full-width pill: "Follow for Day 5 · Learning AI in 100 days"
+- Handle @tech_decoded_daily
+
+SUGGESTED_CAPTION:
+Day 4 of Learning AI 📚
+
+Models don’t “know” the world — they learn from examples. Messy or biased data → messy or biased behavior.
+
+Good AI work is often good data work: cleaning, labeling, privacy, fairness.
+
+Save this. Tomorrow: algorithm vs model — the recipe vs the cake.
+
+SUGGESTED_HASHTAGS:
+#LearningAI #AIForBeginners #DataScience #MachineLearning #MLOps #TechEducation #100DaysOfAI #AIethics #DeveloperEducation

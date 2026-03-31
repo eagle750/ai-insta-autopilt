@@ -107,6 +107,8 @@ ${categoriesText}
 
 ${pickCriteria}
 
+All string fields must be **plain text** (no Markdown **bold**, *italic*, or __ in JSON values).
+
 Respond with ONLY valid JSON:
 {
   "type": "${slotType}",

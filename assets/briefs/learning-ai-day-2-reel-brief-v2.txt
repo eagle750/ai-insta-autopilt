@@ -1,0 +1,22 @@
+Topic: **Day 2 of Learning AI** — 5 common AI myths beginners should drop.
+
+Teach beginners in **5 swipes** (exact order):
+
+1) **Myth 1: AI = AGI today**
+Reality: most production systems are narrow AI for specific tasks.
+
+2) **Myth 2: AI always tells the truth**
+Reality: it predicts plausible outputs and can hallucinate.
+
+3) **Myth 3: Bigger model = always better**
+Reality: fit-for-task, latency, cost, and reliability matter.
+
+4) **Myth 4: AI replaces all jobs instantly**
+Reality: it changes workflows first; people using AI outperform people who don’t.
+
+5) **Myth 5: Prompt once, done forever**
+Reality: great AI products need iteration, evaluation, and guardrails.
+
+End with this takeaway: "Think in tasks, data, and constraints — not hype."
+
+Visual hints for dense frames: myth-vs-reality two-column cards, fake chat screenshot with corrected answer, mini dashboard cards (latency/cost/quality), workflow lane (human + AI), and checklist panel. Avoid empty backgrounds.

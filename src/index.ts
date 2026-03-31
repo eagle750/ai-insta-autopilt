@@ -5,17 +5,28 @@ import {
   AGENT_CONFIG,
   plannerContentType,
   resolveCarouselSlides,
-  resolveFeedTheme,
+  resolveReelRendererMode,
+  type PostingSlot,
 } from "./config";
 import { discoverTrendingTopics } from "./discover/aggregator";
 import { planPostForSlot, type SlotPlan } from "./create/content-planner";
-import { generateDiagramData } from "./create/diagram-writer";
+import {
+  finalizeStorySelfContainedCopy,
+  proofreadGeminiImagePrompt,
+  reviewCarouselImagePack,
+  reviewInfographicPack,
+  reviewReelGeminiPrompts,
+  reviewSlotPlanCopy,
+  skipCopyReview,
+  storySelfContainedCopy,
+  type StorySelfContainedCopy,
+} from "./create/copy-review";
 import {
   generateCarouselImagePack,
   generateImagePrompt,
 } from "./create/image-prompt-writer";
+import { planSingleBentoFromContext } from "./create/single-bento-plan";
 import { writeReelVideoPlan } from "./create/reel-writer";
-import { renderToImage } from "./generate/image-renderer";
 import {
   reelFrames,
   reelGeminiImagePrompts,
@@ -29,29 +40,42 @@ import {
 import {
   generateImage,
   isGeminiImageConfigured,
+  resolveCarouselFeedAspect,
   resolveGeminiImageSize,
 } from "./generate/ai-image-renderer";
 import {
+  appendCarouselDensityGuard,
+  appendImagePromptGridGuard,
+  appendReelAntiWireframeGuard,
+  sanitizeInstagramUserText,
+  warnIfCarouselBriefContainsMarkdown,
+} from "./instagram-guardrails";
+import {
+  finalizeFeedCaptionBlock,
+  proofreadReelPublishCopy,
+} from "./instagram-reachability";
+import { renderBentoFeedPng } from "./generate/bento-feed-html";
+import {
   finalizeReelStill,
   finalizeSquareFeedImage,
+  finalizeStoryPortraitImage,
+  finalizeVertical916FeedImage,
 } from "./generate/instagram-image-finalize";
-import {
-  architectureTemplate,
-  cheatSheetTemplate,
-  vsComparisonTemplate,
-  factCardTemplate,
-  codeTipTemplate,
-  timelineTemplate,
-  type ArchDiagram,
-  type ArchStat,
-  type CheatSheet,
-  type VsComparison,
-  type FactCard,
-  type CodeTip,
-  type Timeline,
-} from "./generate/html-templates";
 import { uploadFile } from "./publish/uploader";
-import { getPublishProvider } from "./publish/instagram";
+import {
+  runPublishApprovalGate,
+} from "./publish/pre-publish-approval";
+import {
+  buildR2KeyCarousel,
+  buildR2KeyFeedDiagram,
+  buildR2KeyReel,
+  buildR2KeyStory,
+} from "./publish/r2-keys";
+import {
+  getPublishProvider,
+  type IPublishProvider,
+  type PublishResult,
+} from "./publish/instagram";
 import { resolveSlotFromNow } from "./publish/scheduler";
 import {
   getRecentTopics,
@@ -60,114 +84,144 @@ import {
 } from "./storage/topic-history";
 import { logger } from "./utils/logger";
 
-function buildR2Key(slotIndex: number): string {
-  const d = new Date();
-  const yyyy = d.getUTCFullYear();
-  const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
-  const dd = String(d.getUTCDate()).padStart(2, "0");
-  // Unique object key per publish — avoids R2/IG/CDN serving a previous run’s file at the same URL
-  const unique = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-  return `instagram/${yyyy}-${mm}-${dd}/slot-${slotIndex}/diagram-${unique}.png`;
+/** Mandatory single-image briefs default to Puppeteer HTML (perfect type). Set SINGLE_FEED_RENDERER=gemini to force diffusion. */
+function wantsPuppeteerSingleFromBrief(trendContext: string): boolean {
+  if (!trendContext.includes("MANDATORY SINGLE INFOGRAPHIC BRIEF")) return false;
+  const v = process.env.SINGLE_FEED_RENDERER?.trim().toLowerCase();
+  if (v === "gemini" || v === "diffusion" || v === "ai" || v === "image") return false;
+  return true;
 }
 
-function buildR2KeyCarousel(slotIndex: number, slideIndex: number): string {
-  const d = new Date();
-  const yyyy = d.getUTCFullYear();
-  const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
-  const dd = String(d.getUTCDate()).padStart(2, "0");
-  const unique = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-  return `instagram/${yyyy}-${mm}-${dd}/slot-${slotIndex}/carousel-s${slideIndex}-${unique}.png`;
+/** Optional path (repo-relative or absolute) to a text brief — appended to carousel/single context for pixel-accurate replays. */
+async function loadCarouselBriefFile(): Promise<string> {
+  const file = process.env.CAROUSEL_BRIEF_FILE?.trim();
+  if (!file) return "";
+  try {
+    const abs = path.isAbsolute(file) ? file : path.resolve(process.cwd(), file);
+    const text = (await fs.readFile(abs, "utf8")).trim();
+    if (!text) return "";
+    warnIfCarouselBriefContainsMarkdown(text);
+    return `--- MANDATORY CAROUSEL BRIEF (exact slide content; light theme) ---\n${text}`;
+  } catch (e) {
+    logger.warn("CAROUSEL_BRIEF_FILE could not be read", {
+      file,
+      message: String((e as Error).message),
+    });
+    return "";
+  }
 }
 
-function buildR2KeyReel(slotIndex: number): string {
-  const d = new Date();
-  const yyyy = d.getUTCFullYear();
-  const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
-  const dd = String(d.getUTCDate()).padStart(2, "0");
-  return `instagram/${yyyy}-${mm}-${dd}/slot-${slotIndex}/reel.mp4`;
+function wantsPostInstagramStory(): boolean {
+  const v = process.env.POST_INSTAGRAM_STORY?.trim().toLowerCase();
+  return v === "1" || v === "true" || v === "yes";
 }
 
-function buildDiagramHtml(postData: Awaited<ReturnType<typeof generateDiagramData>>): string {
-  const d = postData.data;
-  switch (postData.format) {
-    case "architecture": {
-      const arch = d as unknown as ArchDiagram;
-      const statsRaw = (Array.isArray(arch.stats) ? arch.stats : []) as unknown[];
-      const stats: ArchStat[] = statsRaw
-        .filter((s) => !!s && typeof s === "object")
-        .slice(0, 3)
-        .map((s) => {
-          const o = s as Record<string, unknown>;
-          return {
-            value: String(o.value ?? "—"),
-            label: String(o.label ?? "—"),
-          };
-        });
-      return architectureTemplate({
-        title: arch.title || "System architecture",
-        subtitle: arch.subtitle,
-        insight: typeof arch.insight === "string" ? arch.insight : undefined,
-        stats: stats.length > 0 ? stats : undefined,
-        boxes: Array.isArray(arch.boxes) ? arch.boxes : [],
-        connections: Array.isArray(arch.connections) ? arch.connections : [],
-      });
+/** When true: publish **only** a Story — no feed post, carousel, or reel. */
+function wantsStoryOnly(): boolean {
+  const v = process.env.STORY_ONLY?.trim().toLowerCase();
+  return v === "1" || v === "true" || v === "yes";
+}
+
+/** 3:4 story PNG bytes (no upload). */
+async function renderInstagramStoryStillBuffer(planned: SlotPlan): Promise<Buffer> {
+  if (!isGeminiImageConfigured()) {
+    throw new Error("Story image requires GEMINI_API_KEY");
+  }
+  let bundle: StorySelfContainedCopy;
+  if (!skipCopyReview()) {
+    bundle = await storySelfContainedCopy(planned);
+  } else {
+    bundle = finalizeStorySelfContainedCopy({
+      headline: planned.hook,
+      lead: `${planned.topic}\n\n${planned.angle}`.slice(0, 720),
+      bullets: [
+        planned.angle.slice(0, 180),
+        planned.topic.slice(0, 180),
+        "Validate claims before changing your stack.",
+        "Watch pricing, latency, and safety tradeoffs.",
+        `Follow ${AGENT_CONFIG.handle} for the full decode.`,
+      ],
+      ribbon: "Update | Builders | Roadmap | Verify",
+      takeaway: `Follow ${AGENT_CONFIG.handle} for breakdowns.`,
+    });
+  }
+
+  const footerLine = wantsStoryOnly()
+    ? `Follow for daily tech · ${AGENT_CONFIG.handle}`
+    : `New on the grid · ${AGENT_CONFIG.handle}`;
+
+  const ribbonLine = bundle.ribbon.trim();
+  const storyPrompt = `Create a **maximum-density** Instagram Story illustration: 3:4 portrait, **light editorial only** (warm off-white paper, white cards — never dark mode or neon-on-navy). Target **≥92% of the canvas** covered by structured content — **no large empty paper bands** top or bottom.
+
+**Layout:** Use a **main column (~72% width)** for stacked cards and a **narrow right rail (~26%)** for a vertical stack of **keyword chips** (from the ribbon line below), each chip 2–4 words, full rail height — no blank rail.
+
+Typeset **verbatim** (exact spelling and punctuation, no paraphrase):
+
+1) **HEADLINE** (top card, largest type): ${JSON.stringify(bundle.headline)}
+
+2) **CONTEXT** (second card, body size, many wrapped lines — keep readable): ${JSON.stringify(bundle.lead)}
+
+3) **KEY POINTS** (third card, tight rows, slightly smaller than context): exactly five bullet rows, each starting with • and the line exactly:
+   • ${JSON.stringify(bundle.bullets[0])}
+   • ${JSON.stringify(bundle.bullets[1])}
+   • ${JSON.stringify(bundle.bullets[2])}
+   • ${JSON.stringify(bundle.bullets[3])}
+   • ${JSON.stringify(bundle.bullets[4])}
+
+4) **KEYWORD RAIL** (right column, vertical): split ${JSON.stringify(ribbonLine || "News | Builders | Stack | Next")} on " | " into separate chips; render each as its own small rounded pill or label, stacked top-to-bottom.
+
+5) **TAKEAWAY** (full-width band or card below bullets, emphasized): ${JSON.stringify(bundle.takeaway)}
+
+6) **FOOTER** (smallest type): ${JSON.stringify(footerLine)}
+
+Visual: warm off-white paper background, white rounded cards, soft shadows; indigo / coral / teal as **border accents only**. **Never** print hex codes, #symbols, or RGB numbers as text. Figma-sharp sans-serif; strong hierarchy; **tight** vertical gaps between cards. Place the footer **slightly above** the bottom edge (~36–48px) so nothing clips.`;
+
+  const storyPromptForGemini =
+    !skipCopyReview() ? await proofreadGeminiImagePrompt(storyPrompt) : storyPrompt;
+
+  logger.info("Generating 3:4 portrait still for Instagram Story…");
+  const { buffer: raw } = await generateImage(storyPromptForGemini, { aspectRatio: "3:4" });
+  return finalizeStoryPortraitImage(raw);
+}
+
+/**
+ * One Instagram Story image (3:4 portrait, Late.dev–safe). Requires Gemini.
+ * Does not run pre-publish approval (used as sidecar after feed); STORY_ONLY path gates separately.
+ */
+async function publishInstagramStoryStill(
+  publisher: IPublishProvider,
+  slotIndex: number,
+  _slot: PostingSlot,
+  planned: SlotPlan
+): Promise<PublishResult> {
+  const storyPng = await renderInstagramStoryStillBuffer(planned);
+  const storyKey = buildR2KeyStory(slotIndex);
+  const storyUrl = await uploadFile(storyKey, storyPng, "image/png");
+  return publisher.publishStory(storyUrl, "image");
+}
+
+/**
+ * Optional **second** publish after a feed/reel: set `POST_INSTAGRAM_STORY=1`.
+ * For **story only** with no grid post, use `STORY_ONLY=1` instead (handled earlier in `run`).
+ */
+async function maybePostInstagramStory(
+  publisher: IPublishProvider,
+  slotIndex: number,
+  slot: PostingSlot,
+  planned: SlotPlan,
+  options: { mode: "reel_video"; videoUrl: string } | { mode: "story_still" }
+): Promise<void> {
+  if (!wantsPostInstagramStory()) return;
+  try {
+    if (options.mode === "reel_video") {
+      const r = await publisher.publishStory(options.videoUrl, "video");
+      logger.info("Instagram Story published (video)", { instagramStoryId: r.id });
+      return;
     }
-    case "cheatsheet": {
-      const c = d as unknown as CheatSheet;
-      return cheatSheetTemplate({
-        title: c.title || "Cheat sheet",
-        subtitle: c.subtitle,
-        items: Array.isArray(c.items) ? c.items : [],
-        columns: c.columns,
-      });
-    }
-    case "comparison": {
-      const v = d as unknown as VsComparison;
-      return vsComparisonTemplate({
-        title: v.title || "Comparison",
-        leftLabel: v.leftLabel || "A",
-        rightLabel: v.rightLabel || "B",
-        rows: Array.isArray(v.rows) ? v.rows : [],
-        winner: v.winner,
-        verdict: typeof v.verdict === "string" ? v.verdict : undefined,
-      });
-    }
-    case "fact": {
-      const f = d as unknown as FactCard;
-      return factCardTemplate({
-        title: f.title || "Did you know",
-        bigNumber: f.bigNumber ?? "?",
-        unit: f.unit,
-        description: f.description || "",
-        source: f.source,
-        facts: f.facts,
-      });
-    }
-    case "codetip": {
-      const code = d as unknown as CodeTip;
-      return codeTipTemplate({
-        title: code.title || "Code tip",
-        language: code.language || "Code",
-        badCode: code.badCode,
-        goodCode: code.goodCode || "// example",
-        explanation: code.explanation || "",
-        proTip: typeof code.proTip === "string" ? code.proTip : undefined,
-      });
-    }
-    case "timeline": {
-      const t = d as unknown as Timeline;
-      return timelineTemplate({
-        title: t.title || "Timeline",
-        subtitle: t.subtitle,
-        events: Array.isArray(t.events) ? t.events : [],
-      });
-    }
-    default:
-      return architectureTemplate({
-        title: "Architecture",
-        boxes: [],
-        connections: [],
-      });
+    const r = await publishInstagramStoryStill(publisher, slotIndex, slot, planned);
+    logger.info("Instagram Story published (3:4 portrait image)", { instagramStoryId: r.id });
+  } catch (e) {
+    logger.warn("POST_INSTAGRAM_STORY failed", { message: String((e as Error)?.message ?? e) });
   }
 }
 
@@ -185,12 +239,12 @@ async function run(): Promise<void> {
   logger.info("Starting Instagram autopilot run", {
     slotIndex,
     slotFormat: slot.format,
-    feedTheme:
-      slot.format === "single" ? resolveFeedTheme(slot) : undefined,
+    feedTheme: "light",
     carouselSlides:
       slot.format === "carousel" ? resolveCarouselSlides(slot) : undefined,
     timezone: AGENT_CONFIG.timezone,
     geminiImageEnabled: isGeminiImageConfigured(),
+    storyOnly: wantsStoryOnly(),
   });
 
   await initTopicHistory();
@@ -203,17 +257,56 @@ async function run(): Promise<void> {
   const recentTopics = await getRecentTopics(30);
 
   logger.info("Planning one post for this slot...");
-  const planned: SlotPlan = await planPostForSlot(
+  let planned: SlotPlan = await planPostForSlot(
     trendingTopics,
     recentTopics,
-    plannerContentType(slot.format)
+    wantsStoryOnly() ? "infographic" : plannerContentType(slot.format)
   );
 
+  if (!skipCopyReview()) {
+    planned = await reviewSlotPlanCopy(planned);
+    logger.info("Copy review applied (hook/topic/angle spelling and clarity)");
+  }
+
+  if (wantsStoryOnly()) {
+    logger.info("STORY_ONLY: skipping feed/reel/carousel — publishing one Instagram Story only");
+    const storyPng = await renderInstagramStoryStillBuffer(planned);
+    const storyCaption = `${planned.hook}\n\n${planned.topic}`.slice(0, 900);
+    const gate = await runPublishApprovalGate({
+      contentKind: "story_only",
+      slotIndex,
+      planned,
+      caption: storyCaption,
+      assets: [{ filename: "story.png", buffer: storyPng }],
+      wantedStorySidecar: false,
+    });
+    if (gate === "abort" || gate === "deferred") {
+      logger.info("STORY_ONLY: publish not confirmed or deferred — nothing posted to Instagram", {
+        gate,
+      });
+      return;
+    }
+    const storyKey = buildR2KeyStory(slotIndex);
+    const storyUrl = await uploadFile(storyKey, storyPng, "image/png");
+    const r = await publisher.publishStory(storyUrl, "image");
+    await savePostedTopic(planned.topic, planned.category, r.id);
+    logger.info("Story-only run complete", {
+      instagramStoryId: r.id,
+      provider: r.provider,
+    });
+    return;
+  }
+
   if (slot.format !== "reel") {
+    const briefAppend = await loadCarouselBriefFile();
+    if (briefAppend) {
+      logger.info("Carousel/single context includes CAROUSEL_BRIEF_FILE (mandatory slide copy)");
+    }
     const trendContext = [
       planned.hook,
       planned.angle,
       `Category: ${planned.category}`,
+      briefAppend,
     ]
       .filter(Boolean)
       .join("\n");
@@ -223,27 +316,109 @@ async function run(): Promise<void> {
         const carouselSlides = resolveCarouselSlides(slot);
 
         if (carouselSlides === 1) {
+          const useHtmlBento =
+            wantsPuppeteerSingleFromBrief(trendContext) &&
+            Boolean(process.env.ANTHROPIC_API_KEY?.trim());
+
+          if (useHtmlBento) {
+            try {
+              logger.info(
+                "Single feed: rendering mandatory brief as HTML bento (Puppeteer — crisp typography, no diffusion text)"
+              );
+              const bentoPlan = await planSingleBentoFromContext(planned.topic, trendContext);
+              const imageBytes = await renderBentoFeedPng(bentoPlan);
+
+              const caption = await finalizeFeedCaptionBlock(
+                bentoPlan.caption,
+                bentoPlan.hashtags,
+                planned.topic,
+                "feed.single"
+              );
+
+              const gate = await runPublishApprovalGate({
+                contentKind: "single_image",
+                slotIndex,
+                planned,
+                caption,
+                assets: [{ filename: "preview-feed.png", buffer: imageBytes }],
+                wantedStorySidecar: wantsPostInstagramStory(),
+              });
+              if (gate === "abort" || gate === "deferred") {
+                logger.info("Single feed (bento): publish not confirmed or deferred", { gate });
+                return;
+              }
+
+              logger.info("Uploading image to R2…");
+              const key = buildR2KeyFeedDiagram(slotIndex);
+              const imageUrl = await uploadFile(key, imageBytes, "image/png");
+
+              logger.info("Publishing single image to Instagram…");
+              const result = await publisher.publishSingleImage(imageUrl, caption);
+
+              await savePostedTopic(planned.topic, planned.category, result.id);
+              logger.info("Post published (Puppeteer bento single)", {
+                instagramId: result.id,
+                provider: result.provider,
+              });
+              await maybePostInstagramStory(publisher, slotIndex, slot, planned, {
+                mode: "story_still",
+              });
+              return;
+            } catch (err) {
+              logger.warn("Puppeteer bento single failed; falling back to Gemini if configured", {
+                message: String((err as Error)?.message ?? err),
+              });
+            }
+          }
+
+          if (!isGeminiImageConfigured()) {
+            throw new Error(
+              "Single-image slot needs GEMINI_API_KEY (or fix Puppeteer/Anthropic for HTML bento path)"
+            );
+          }
+
           logger.info("Generating single infographic prompt (Claude)…");
-          const pack = await generateImagePrompt(
-            planned.topic,
-            trendContext,
-            resolveFeedTheme(slot)
-          );
+          let pack = await generateImagePrompt(planned.topic, trendContext);
+          if (!skipCopyReview()) {
+            pack = await reviewInfographicPack(pack);
+            logger.info("Gemini image prompt copy-reviewed");
+          }
           logger.info("Generating 1080×1080 image (Gemini)…", {
             geminiImageSize: resolveGeminiImageSize(),
           });
-          const { buffer: rawGemini } = await generateImage(pack.imagePrompt, {
-            aspectRatio: "1:1",
-          });
+          const { buffer: rawGemini } = await generateImage(
+            appendImagePromptGridGuard(pack.imagePrompt),
+            {
+              aspectRatio: "1:1",
+            }
+          );
 
           logger.info("Finalizing for Instagram (Lanczos downscale → 1080×1080 PNG)…");
           const imageBytes = await finalizeSquareFeedImage(rawGemini);
 
-          logger.info("Uploading image to R2…");
-          const key = buildR2Key(slotIndex);
-          const imageUrl = await uploadFile(key, imageBytes, "image/png");
+          const caption = await finalizeFeedCaptionBlock(
+            pack.caption,
+            pack.hashtags,
+            planned.topic,
+            "feed.single"
+          );
 
-          const caption = [pack.caption, pack.hashtags].filter(Boolean).join("\n\n").trim();
+          const gate = await runPublishApprovalGate({
+            contentKind: "single_image",
+            slotIndex,
+            planned,
+            caption,
+            assets: [{ filename: "preview-feed.png", buffer: imageBytes }],
+            wantedStorySidecar: wantsPostInstagramStory(),
+          });
+          if (gate === "abort" || gate === "deferred") {
+            logger.info("Single feed (Gemini): publish not confirmed or deferred", { gate });
+            return;
+          }
+
+          logger.info("Uploading image to R2…");
+          const key = buildR2KeyFeedDiagram(slotIndex);
+          const imageUrl = await uploadFile(key, imageBytes, "image/png");
 
           logger.info("Publishing single image to Instagram…");
           const result = await publisher.publishSingleImage(imageUrl, caption);
@@ -253,42 +428,84 @@ async function run(): Promise<void> {
             instagramId: result.id,
             provider: result.provider,
           });
+          await maybePostInstagramStory(publisher, slotIndex, slot, planned, {
+            mode: "story_still",
+          });
           return;
         }
 
         logger.info("Generating carousel storyboard (Claude)…", {
           slides: carouselSlides,
         });
-        const carouselPack = await generateCarouselImagePack(
+        let carouselPack = await generateCarouselImagePack(
           planned.topic,
           trendContext,
           carouselSlides
         );
+        if (!skipCopyReview()) {
+          carouselPack = await reviewCarouselImagePack(carouselPack);
+          logger.info(
+            "Carousel image prompts copy-reviewed (typo fix + layout-risk scan; see [image-prompt-qc] logs)"
+          );
+        }
 
+        const carouselAspect = resolveCarouselFeedAspect();
         logger.info("Generating carousel frames (Gemini)…", {
           geminiImageSize: resolveGeminiImageSize(),
+          aspectRatio: carouselAspect,
           labels: carouselPack.slides.map((s) => s.slideLabel),
         });
 
-        const imageUrls: string[] = [];
+        const slideBuffers: Buffer[] = [];
         for (let i = 0; i < carouselPack.slides.length; i++) {
           const slide = carouselPack.slides[i]!;
           logger.info(`Carousel frame ${i + 1}/${carouselPack.slides.length}`, {
             role: slide.role,
             label: slide.slideLabel,
           });
-          const { buffer: rawGemini } = await generateImage(slide.imagePrompt, {
-            aspectRatio: "1:1",
-          });
-          const imageBytes = await finalizeSquareFeedImage(rawGemini);
-          const key = buildR2KeyCarousel(slotIndex, i);
-          imageUrls.push(await uploadFile(key, imageBytes, "image/png"));
+          const { buffer: rawGemini } = await generateImage(
+            appendCarouselDensityGuard(
+              appendImagePromptGridGuard(slide.imagePrompt)
+            ),
+            {
+              aspectRatio: carouselAspect,
+            }
+          );
+          slideBuffers.push(
+            carouselAspect === "9:16"
+              ? await finalizeVertical916FeedImage(rawGemini)
+              : await finalizeSquareFeedImage(rawGemini)
+          );
         }
 
-        const caption = [carouselPack.caption, carouselPack.hashtags]
-          .filter(Boolean)
-          .join("\n\n")
-          .trim();
+        const caption = await finalizeFeedCaptionBlock(
+          carouselPack.caption,
+          carouselPack.hashtags,
+          planned.topic,
+          "feed.carousel"
+        );
+
+        const gate = await runPublishApprovalGate({
+          contentKind: "carousel",
+          slotIndex,
+          planned,
+          caption,
+          assets: slideBuffers.map((buf, i) => ({
+            filename: `slide-${i}.png`,
+            buffer: buf,
+          })),
+          wantedStorySidecar: wantsPostInstagramStory(),
+        });
+        if (gate === "abort" || gate === "deferred") {
+          logger.info("Carousel: publish not confirmed or deferred", { gate });
+          return;
+        }
+
+        const imageUrls: string[] = [];
+        for (let i = 0; i < slideBuffers.length; i++) {
+          const key = buildR2KeyCarousel(slotIndex, i);
+          imageUrls.push(await uploadFile(key, slideBuffers[i]!, "image/png"));
+        }
 
         logger.info("Publishing carousel to Instagram…", { images: imageUrls.length });
         const result = await publisher.publishCarousel(imageUrls, caption);
@@ -299,48 +516,22 @@ async function run(): Promise<void> {
           provider: result.provider,
           slides: imageUrls.length,
         });
+        await maybePostInstagramStory(publisher, slotIndex, slot, planned, {
+          mode: "story_still",
+        });
         return;
       } catch (err) {
         const msg = String((err as Error)?.message ?? err);
-        const quota =
-          msg.includes("429") ||
-          msg.includes("RESOURCE_EXHAUSTED") ||
-          msg.includes("quota");
-        logger.warn("Gemini infographic path failed; falling back to Puppeteer HTML templates", {
-          message: msg.slice(0, 500),
-          hint: quota
-            ? "Gemini image quota/billing: check https://ai.dev/rate-limit and AI Studio billing, or wait and retry."
-            : "See message above (model name, API key, or network).",
+        logger.error("Gemini image generation failed (no HTML diagram fallback).", {
+          message: msg.slice(0, 800),
         });
+        throw err;
       }
     } else {
-      logger.info("GEMINI_API_KEY not set — infographic will use Puppeteer templates only");
+      throw new Error(
+        "GEMINI_API_KEY is required for feed carousel/single image runs. Set it in .env.agent (or env). The Puppeteer diagram HTML fallback has been removed."
+      );
     }
-
-    logger.info("Generating diagram post (Claude)…");
-    const postData = await generateDiagramData(planned.topic, trendContext);
-    logger.info("Diagram format chosen", { format: postData.format });
-
-    const html = buildDiagramHtml(postData);
-
-    logger.info("Rendering 1080×1080 PNG (Puppeteer)…");
-    const png = await renderToImage(html);
-
-    logger.info("Uploading image to R2…");
-    const key = buildR2Key(slotIndex);
-    const imageUrl = await uploadFile(key, png, "image/png");
-
-    const caption = [postData.caption, postData.hashtags].filter(Boolean).join("\n\n").trim();
-
-    logger.info("Publishing single image to Instagram…");
-    const result = await publisher.publishSingleImage(imageUrl, caption);
-
-    await savePostedTopic(planned.topic, planned.category, result.id);
-    logger.info("Post published (Puppeteer template)", {
-      instagramId: result.id,
-      provider: result.provider,
-    });
-    return;
   }
 
   logger.info("Generating reel slide plan (Claude)...");
@@ -353,7 +544,22 @@ async function run(): Promise<void> {
   );
 
   const htmlFrames = reelFrames(plan);
-  const geminiPrompts = reelGeminiImagePrompts(plan);
+  const reelRenderMode = resolveReelRendererMode();
+  let geminiPrompts: string[] = [];
+
+  if (reelRenderMode === "puppeteer") {
+    logger.info("Reel renderer: puppeteer (HTML/CSS — deterministic layout; carousel/single unchanged)", {
+      frames: htmlFrames.length,
+    });
+  } else {
+    geminiPrompts = reelGeminiImagePrompts(plan);
+    if (!skipCopyReview()) {
+      geminiPrompts = await reviewReelGeminiPrompts(geminiPrompts);
+      logger.info("Reel Gemini prompts: typo + layout QC pipeline", {
+        frames: geminiPrompts.length,
+      });
+    }
+  }
 
   const outDir = path.join(process.cwd(), "output");
   await fs.mkdir(outDir, { recursive: true });
@@ -365,6 +571,7 @@ async function run(): Promise<void> {
   let mp4: Buffer;
 
   if (
+    reelRenderMode === "gemini" &&
     isGeminiImageConfigured() &&
     geminiPrompts.length === htmlFrames.length
   ) {
@@ -377,9 +584,14 @@ async function run(): Promise<void> {
       try {
         const pngPaths: string[] = [];
         for (let i = 0; i < geminiPrompts.length; i++) {
-          const { buffer: rawFrame } = await generateImage(geminiPrompts[i]!, {
-            aspectRatio: "9:16",
-          });
+          const { buffer: rawFrame } = await generateImage(
+            appendReelAntiWireframeGuard(
+              appendImagePromptGridGuard(geminiPrompts[i]!)
+            ),
+            {
+              aspectRatio: "9:16",
+            }
+          );
           const frameBuf = await finalizeReelStill(rawFrame);
           const fp = path.join(
             tmpGem,
@@ -402,14 +614,19 @@ async function run(): Promise<void> {
       mp4 = await renderReel(htmlFrames, outMp4);
     }
   } else {
-    if (isGeminiImageConfigured() && geminiPrompts.length !== htmlFrames.length) {
+    if (
+      reelRenderMode === "gemini" &&
+      isGeminiImageConfigured() &&
+      geminiPrompts.length !== htmlFrames.length
+    ) {
       logger.warn("Reel Gemini prompt count mismatch; using Puppeteer", {
         prompts: geminiPrompts.length,
         htmlFrames: htmlFrames.length,
       });
     }
-    logger.info("Rendering reel MP4 (Puppeteer + ffmpeg)…", {
+    logger.info("Rendering reel MP4 (Puppeteer HTML + ffmpeg)…", {
       frames: htmlFrames.length,
+      mode: reelRenderMode === "puppeteer" ? "puppeteer" : "fallback",
     });
     mp4 = await renderReel(htmlFrames, outMp4);
   }
@@ -446,17 +663,39 @@ async function run(): Promise<void> {
     });
   }
 
+  const reelCopy = await proofreadReelPublishCopy({
+    caption: plan.caption.trim(),
+    firstComment: plan.firstComment?.trim() ?? "",
+    topic: planned.topic,
+  });
+  const caption = sanitizeInstagramUserText(reelCopy.caption, "feed.reel.caption");
+  const firstComment = reelCopy.firstComment?.trim()
+    ? sanitizeInstagramUserText(reelCopy.firstComment, "feed.reel.firstComment")
+    : "";
+
+  const gate = await runPublishApprovalGate({
+    contentKind: "reel",
+    slotIndex,
+    planned,
+    caption,
+    firstComment,
+    assets: [{ filename: "preview-reel.mp4", buffer: mp4 }],
+    wantedStorySidecar: wantsPostInstagramStory(),
+  });
+  if (gate === "abort" || gate === "deferred") {
+    logger.info("Reel: publish not confirmed or deferred", { gate });
+    return;
+  }
+
   logger.info("Uploading reel video to R2…");
   const key = buildR2KeyReel(slotIndex);
   const videoUrl = await uploadFile(key, mp4, "video/mp4");
 
-  const caption = plan.caption.trim();
-
   logger.info("Publishing Reel to Instagram…");
   const result = await publisher.publishReel(videoUrl, caption);
 
-  if (plan.firstComment?.trim()) {
-    await publisher.postFirstComment(result.id, plan.firstComment.trim());
+  if (firstComment) {
+    await publisher.postFirstComment(result.id, firstComment);
   }
 
   await savePostedTopic(planned.topic, planned.category, result.id);
@@ -464,6 +703,10 @@ async function run(): Promise<void> {
     instagramId: result.id,
     provider: result.provider,
     localMp4: outMp4,
+  });
+  await maybePostInstagramStory(publisher, slotIndex, slot, planned, {
+    mode: "reel_video",
+    videoUrl,
   });
 }
 

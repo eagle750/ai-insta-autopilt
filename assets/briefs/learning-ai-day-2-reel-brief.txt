@@ -1,0 +1,15 @@
+Topic: **Day 2 of Learning AI** — Narrow AI vs General AI (AGI), without hype.
+
+Teach beginners in **5 swipes** (exact order):
+
+1) **Hook + reality check** — "Movie AI" vs real products today. Explain in one line: most tools people use are narrow AI, designed for one specific job.
+
+2) **What Narrow AI means** — Define clearly: systems trained for one task/domain. Include practical examples: spam filter, face unlock, recommendation engine, autocomplete, fraud detection.
+
+3) **What AGI means (and doesn't)** — Define AGI as hypothetical broad intelligence across many tasks at human level. Clarify: still research/debate, not a standard product you can buy today.
+
+4) **Why people confuse them** — Same word "AI" is used for both. Show consequences: overpromising, wrong expectations, bad adoption decisions.
+
+5) **Takeaway for beginners** — Use this mental model: ask "what exact task is this AI good at?" before trusting hype. End with CTA for Day 3.
+
+Visual hints for dense frames: side-by-side compare cards (Narrow vs AGI), fake app screenshot tiles (spam/mail, phone face unlock, recommendations), simple timeline strip, and a decision checklist panel. Keep text heavy enough to avoid empty slides.

@@ -134,5 +134,27 @@ export class LateDevProvider implements IPublishProvider {
       ],
     });
   }
+
+  /**
+   * Instagram Stories via Zernio/Late.
+   * Docs require `contentType` under **platformSpecificData** — a top-level `contentType` on the
+   * platform object is ignored, so Instagram receives a normal **feed** post instead of a story.
+   * @see https://docs.zernio.com/platforms/instagram (Story section + curl example)
+   */
+  async publishStory(mediaUrl: string, mediaType: "image" | "video"): Promise<PublishResult> {
+    return this.createAndPublishPost({
+      publishNow: true,
+      mediaItems: [{ url: mediaUrl, type: mediaType }],
+      platforms: [
+        {
+          platform: "instagram",
+          accountId: this.instagramAccountId,
+          platformSpecificData: {
+            contentType: "story",
+          },
+        },
+      ],
+    });
+  }
 }
 

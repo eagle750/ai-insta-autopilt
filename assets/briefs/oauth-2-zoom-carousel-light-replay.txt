@@ -1,0 +1,63 @@
+Recreate this exact 5-slide OAuth 2.0 carousel. LIGHT EDITORIAL THEME ONLY (warm off-white background, white/light cards, soft shadows, charcoal text, accents indigo #5B4FD4 / coral #E8604C / teal #1A9E7A). No dark navy canvas, no neon glow on black.
+
+SLIDE 1/5 — Full map
+- Badge: "Slide 1/5" (small, muted).
+- Main title (large, charcoal): "OAUTH 2.0 FULL FLOW"
+- Subtitle: "Browser → Auth → Client → API"
+- Full-bleed diagram (still on light background; diagram panels are white/light gray cards with thin borders): five labeled zones — "USER BROWSER" (Login with Google button), "CLIENT APP" (top-right and center hub), "AUTHORIZATION SERVER" (Google OAuth), "RESOURCE SERVER" ("API server with user data").
+- Numbered arrows with these labels (fix spelling to correct English): "1. Request Authorized Access", "2. Request Authorization", "3. Authorization Code", "4. Exchange Code", "5. Access Token", "6. Access Resource", "7. Protected Data"
+- Footer line: "What happens in 2 seconds?"
+- Handle @tech_decoded_daily bottom corner, muted.
+
+SLIDE 2/5 — Zoom authorization
+- Badge: "Slide 2/5"
+- Title: "ZOOM: AUTHORIZATION REQUEST"
+- Left: browser chrome with URL like https://accounts.google.com/o/oauth2/auth… and a prominent "Login with Google" button with Google G; pointer/cursor clicking it.
+- Center: curved teal/indigo flow arrows (subtle, not neon on black) from browser toward permission card.
+- Right: white permission card titled "This app wants to:" with fields "Email or phone", "Password", bullets "Read your profile information", "Access your email address", small "Security feedback" with lock, buttons "Allow" (blue) and "Cancel" (gray).
+- Subheaders on slide: "Step 1: Redirect to Auth Server" and "Scopes + Permissions Defined Here"
+- Handle @tech_decoded_daily
+
+SLIDE 3/5 — Zoom token exchange
+- Badge: "Slide 3/5"
+- Title: "ZOOM: TOKEN EXCHANGE"
+- Subtitle: "Step 2: Code → Access Token"
+- Left card: "Google OAuth Authorization Server" with list items: User Authenticated, Authorization Code abc123xyz, Authorization Code Generation, Security Validation Checks, Scope Verification (optional small lock icon on code line).
+- Right card: "Client Application Server" with Token Validation Process, JWT Decoder, Signature, Access Token eyJ0… (truncated), token storage line, "Token Expiry: 3600s"
+- Between them: handshake motif and label "Access Token Request" on the arrow from client toward auth server.
+- Bottom banner (coral/red accent on light): "Most Critical Security Step"
+- Handle @tech_decoded_daily
+
+SLIDE 4/5 — Zoom resource access
+- Badge: "Slide 4/5"
+- Title: "ZOOM: RESOURCE ACCESS"
+- Subtitle: "Step 3: Token → User Data"
+- Left panel "CLIENT APP": minimal app chrome, "User Logged In", inset "API Requests" with GET /user_data and POST /update_profile, inset "Headers" with Authorization: Bearer eyJ0…
+- Center: flow labeled "Authenticated API Call", box "Token Signature Verification", "Token Validation" / "Scope Checking" with teal/indigo accents (on light background).
+- Right panel "RESOURCE SERVER" / "Google API Server": endpoints /userinfo, /email, profile, user profile fields, "API Response: 200 OK", sample name/email.
+- Bottom: "Protected Resources Unlocked"
+- Handle @tech_decoded_daily
+
+SLIDE 5/5 — Security grid
+- Badge: "Slide 5/5"
+- Header with shield icon + title "OAuth Security"
+- 2×2 grid of four rounded cards:
+  (1) Teal-tinted: "NEVER store refresh tokens in LocalStorage" — bullets XSS risk, Data exposure — small browser+DB icon with X — code line // Bad: localStorage.setItem('refreshToken', token)
+  (2) Purple-tinted: "Always validate state parameter" — CSRF prevention, Replay attacks — diagram state token — if (state !== expectedState) throw Error
+  (3) Pink-tinted: "Use PKCE for mobile/SPA apps" — Auth code interception, Proof of possession — tiny flow code_challenge / Authz Server / code_verifier — // Client: generateCodeVerifier(), generateChallenge()
+  (4) Cyan-tinted: "Implement proper token rotation" — Reduce attack window, Revocation — refresh diagram — // Server: track token usage
+- Center highlight pill (soft yellow/amber): "What 90% of devs miss"
+- Bottom full-width pill: "Save this for your next OAuth implementation"
+- Handle @tech_decoded_daily
+
+SUGGESTED_CAPTION:
+Ever wondered what happens in those 2 seconds between clicking "Login with Google" and seeing your dashboard? 🔐 Swipe through this OAuth 2.0 deep-dive ➡️
+
+Slide 1: Complete ecosystem overview
+Slides 2–4: Zoom into each critical handoff
+Slide 5: Security mistakes 90% of developers make
+
+The token exchange is where most vulnerabilities hide — redirects, code exchange, and validation. Save this carousel for your next OAuth implementation 💾
+
+SUGGESTED_HASHTAGS:
+#OAuth #WebSecurity #Authentication #GoogleLogin #APIDesign #WebDev #TechArchitecture #SecurityFirst #DeveloperEducation #BackendDev

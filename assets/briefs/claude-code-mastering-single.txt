@@ -1,0 +1,67 @@
+MANDATORY SINGLE INFOGRAPHIC BRIEF — MASTERING CLAUDE CODE
+
+Create one square 1:1 Instagram infographic. **Visual style (terracotta editorial — match top IG “how to” saves):** warm **cream #FCFAF6**, **burnt orange terracotta** accents on headline keywords and rules, **Playfair-style serif title** + **Inter body**, white cards with **terracotta left bar**, optional **dark charcoal** card and **blush** card for contrast, **numbered orange circles** for step sections, one **full-width terracotta quote bar** if a mantra fits, **sage “Pro tip”** + **peach “Common mistake”** at end. No people, no fake logos.
+
+CRITICAL FOR HTML RENDERER (structured export):
+- Dense vertical stack: no empty third. Short lines ≤7 words.
+- Panel kinds to use where they fit: **standard** (most), **dark_card** + **blush_card** for first contrast row (e.g. mindset vs loop), **stepNumber** 1–3 on DAILY LOOP panels if split, **cta_bar** for one punchy line (e.g. “You own the merge”), **pro_tip** + **common_mistake** for last two footers from STALL SIGNALS / habits.
+- **heroTitleSegments:** e.g. text “Mastering ” accent false, “Claude Code” accent true.
+
+NON-NEGOTIABLE:
+- Tight margins. No hex codes visible. No Slide labels.
+
+HERO:
+- Eyebrow: CLAUDE CODE
+- Main: MASTERING CLAUDE CODE
+- Sub line 1: Agent in your repo — you still own the ship.
+- Sub line 2: Five moves that separate pros from prompt tourists.
+
+PANEL A — title: MINDSET FIRST
+- It is a junior that edits fast.
+- You are the reviewer and the merge button.
+- Small scope beats heroic rewrites.
+- Trust then verify with tests.
+- Boring workflow beats clever chaos.
+
+PANEL B — title: DAILY LOOP YOU REPEAT
+- Say the outcome in plain English.
+- Skim the plan cut scope creep.
+- Read every diff line by line.
+- Run lint tests build locally.
+- Commit small with honest messages.
+- Paste errors with file paths.
+
+PANEL C — title: POWER MOVES
+- CLAUDE.md for stack and commands.
+- Skills for repeat playbooks.
+- MCP for tools docs and linters.
+- Branch per story never main.
+- Ask for plan before huge refactors.
+
+PANEL D — title: QUALITY BAR
+- Green tests before you boast.
+- No secrets in the chat ever.
+- Watch dependency additions closely.
+- Edge cases in the review pass.
+- If you cannot explain it skip merge.
+
+PANEL E — title: STALL SIGNALS
+- Accepting giant diffs blind.
+- Skipping CI because almost works.
+- Vibes instead of acceptance criteria.
+- One mega branch for everything.
+- Paste logs with PII inside.
+
+BOTTOM:
+- Left: Save this. Level up your workflow.
+- Right: small handle muted from account context.
+
+SUGGESTED_CAPTION:
+Mastering Claude Code is not about fancier prompts. It is about running a tight loop: clear outcome, reviewed diffs, green tests, small commits, and repo context in CLAUDE.md plus Skills when you repeat yourself.
+
+The agents will get smarter. Your edge is judgment, scope, and verification.
+
+What is one habit you are adding this week?
+
+SUGGESTED_HASHTAGS:
+#ClaudeCode #Anthropic #AI #Coding #Developer #SoftwareEngineering #DevTools #Programming #CodeReview #BuildInPublic #TechTips #LearnToCode #DeveloperProductivity

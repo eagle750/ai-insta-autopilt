@@ -1,0 +1,57 @@
+Topic: **Day 4 of Learning AI** — Data is the curriculum: training data, garbage-in/garbage-out, sample vs world, good data work (maximum information per frame).
+
+Teach in **5 swipes** (exact order). Each body must be **many short lines** (use \n). No stats array.
+
+1) **Hook**
+Heading: "DAY 4: DATA IS THE CURRICULUM"
+Body lines (all must appear):
+Models mirror what they were trained on — not magic truth.\n
+Training examples shape behavior.\n
+Biased or messy data → biased or messy outputs.\n
+Good AI work is often good data work.\n
+Chips to hint: examples · labels · cleaning · governance\n
+Swipe → training data in plain English →
+
+2) **What is training data**
+Heading: "WHAT IS TRAINING DATA?"
+Body:
+Raw text, images, labels, ratings, pairs for supervised learning.\n
+A training run updates weights from examples — then the model generalizes.\n
+Bigger corpus ≠ automatically better — quality and coverage matter.\n
+Held-out data tests generalization — not memorization.\n
+Mini mental model: Examples in → training run → weights update → model out.\n
+If data is wrong or thin, the model cannot fix it with vibes.\n
+
+3) **Garbage in, garbage out**
+Heading: "GARBAGE IN, GARBAGE OUT"
+Body:
+Bad data: messy labels, sampling bias, stale data.\n
+Symptoms: wrong classes, blind spots, drift over time.\n
+Audit · schema · lineage — know what fed the model.\n
+Quality and documentation beat raw volume.\n
+Two-column contrast in your head: symptom vs root data issue.\n
+
+4) **Sample vs world**
+Heading: "DATA = A SAMPLE, NOT THE WORLD"
+Body:
+Incomplete coverage · collector bias · historical skew.\n
+Underrepresented groups · labeling mistakes.\n
+Feedback loops can amplify errors over time.\n
+The dataset is a lens — watch the distortion.\n
+Evaluate on slices; watch for harm and drift.\n
+
+5) **Takeaway + tease**
+Heading: "GOOD DATA WORK = GOOD AI WORK"
+Body:
+Cleaning — duplicates, outliers, formats.\n
+Labeling — clear rubrics, reviewer agreement.\n
+Privacy — minimize PII; know retention.\n
+Fairness — test slices; monitor production.\n
+Dedupe · version · document · review.\n
+Tomorrow (Day 5): algorithm vs model — the recipe vs the cake.\n
+Save this reel — follow for Learning AI in 100 days.\n
+
+Insight line (single string for KEY TAKEAWAY frame):
+Models learn from data; messy data compounds into bad behavior — discipline in collection, cleaning, labeling, and evaluation is the real curriculum.
+
+Visual hints: dense bullet walls, two-column contrast, flow arrows, side keyword chips — **no empty margins**.

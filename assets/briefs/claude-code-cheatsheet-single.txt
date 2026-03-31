@@ -1,0 +1,77 @@
+MANDATORY SINGLE INFOGRAPHIC BRIEF — CLAUDE CODE CHEATSHEET
+
+Create one **square 1:1** Instagram infographic that looks like a dense, premium cheatsheet users will save.
+
+NON-NEGOTIABLE:
+- No people photos, no portraits, no celebrity images.
+- No empty sections; fill the canvas with structured content.
+- Spelling and grammar must be perfect.
+- No random hex/color strings rendered as text.
+- No "Slide" labels (this is a single image).
+
+TITLE BLOCK:
+- Main title: "CLAUDE CODE CHEATSHEET"
+- Subtitle: "Best practices to ship faster with fewer mistakes"
+- Small tag: "Save this"
+
+LAYOUT (dense, multi-panel dashboard):
+
+Panel A — Start right (prompting pattern)
+- "Goal" — what outcome you want
+- "Context" — files, constraints, repo details
+- "Acceptance criteria" — what done means
+- "Format" — exact output style (diff, checklist, JSON)
+- One-line formula: "Goal + Context + Constraints + Verification"
+
+Panel B — High-impact workflows
+- Implement feature from ticket
+- Refactor with tests preserved
+- Debug failing tests from stack trace
+- Generate migration plan before edits
+- Review code for risks/regressions
+
+Panel C — Git hygiene
+- Work on a branch, not main
+- Commit small, logical changes
+- Keep commit messages clear and intentional
+- Review diffs before commit
+- Run tests/lint before pushing
+
+Panel D — Debug loop (mini flowchart)
+- Reproduce -> isolate -> patch -> rerun -> verify
+- Add small note: "Prefer minimal fixes first"
+
+Panel E — Safety guardrails
+- Never paste secrets in prompts
+- Validate generated code paths
+- Check edge cases and error handling
+- Confirm dependency changes are necessary
+- Watch for hallucinated APIs
+
+Panel F — Quality checklist (checkbox grid)
+- Builds locally
+- Tests pass
+- Lint clean
+- Types valid
+- No secret leakage
+- Clear docs/comments where needed
+
+Panel G — Power-user tips
+- Ask for plan before edits on complex tasks
+- Ask for alternatives with tradeoffs
+- Request strict output schema for reliability
+- Iterate with targeted feedback, not full rewrites
+
+BOTTOM STRIP:
+- "Use Claude Code as a coding partner: you steer, it accelerates."
+- Handle @tech_decoded_daily
+
+SUGGESTED_CAPTION:
+Your Claude Code workflow improves dramatically when you treat it like an engineering system, not just a chat box.
+
+This cheatsheet gives you a practical playbook: prompting pattern, debug loop, git hygiene, safety guardrails, and quality checks.
+
+Save this before your next coding session.
+
+SUGGESTED_HASHTAGS:
+#ClaudeCode #AIForDevelopers #DeveloperTools #CodingWorkflow #PromptEngineering #SoftwareEngineering #Debugging #CodeReview #BuildInPublic #DevProductivity

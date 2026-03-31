@@ -1,0 +1,68 @@
+Day 3 of Learning AI — A 60-second history. LIGHT EDITORIAL THEME (warm off-white, white/light cards, charcoal text, soft indigo / coral / teal accents). **One clear headline per slide** — no overlapping titles, no ghosted duplicate text, no “two timelines” stacked on the same image.
+
+CRITICAL:
+- **No slide-number text** on any image (no "Slide 1/7", no "1/7", no counters).
+- No raw hex strings as visible labels.
+- Perfect spelling and grammar.
+- Handle @tech_decoded_daily small on each slide.
+
+SLIDE 1/7 — Hook + timeline (single graphic)
+- Eyebrow: "DAY 3 OF LEARNING AI"
+- Title: "AI IN 60 SECONDS"
+- Subtitle: "Three waves — rules, learning, and scale"
+- **One** horizontal timeline: four eras in order (rules → ML → deep learning → LLMs) with arrows — **no second title or watermark** over this.
+- Tiny footer: "Swipe → era by era"
+- Handle @tech_decoded_daily
+
+SLIDE 2/7 — Wave 1: Rules
+- **Single** title: "WAVE 1: IF–THEN RULES"
+- Left: short bullets — hand-written logic, expert systems
+- Right: one example line — spam rule (plain text, not decorative duplicates)
+- One caution line at bottom: brittle when the world changes
+- Handle @tech_decoded_daily
+
+SLIDE 3/7 — Wave 2: Machine learning
+- Title: "WAVE 2: LEARN FROM DATA"
+- Center: one sentence — learn patterns from examples
+- Small diagram: examples → model → predictions (simple boxes + arrows)
+- Three chips: labeled data · features · generalization
+- Handle @tech_decoded_daily
+
+SLIDE 4/7 — Wave 3: Deep learning
+- Title: "WAVE 3: DEEP LEARNING + SCALE"
+- 2-column bullets only (no extra banner headline):
+  - neural nets, layers
+  - vision / speech / language wins
+  - data + GPUs
+- Handle @tech_decoded_daily
+
+SLIDE 5/7 — Wave 4: LLMs
+- Title: "WAVE 4: HUGE MODELS (LLMS)"
+- Three short cards: pre-train · chat/code · verify outputs
+- One line: same word "AI", very different capability vs rules era
+- Handle @tech_decoded_daily
+
+SLIDE 6/7 — Takeaway
+- Title: "WHY AI KEEPS LEVELING UP"
+- Formula line: better algorithms + more data + more compute + engineering
+- 2×2 mini grid (four cells, no stacked headings)
+- Handle @tech_decoded_daily
+
+SLIDE 7/7 — Save + tease Day 4
+- Title: "SAVE THIS TIMELINE"
+- Subtitle: "Tomorrow: why data is the real curriculum"
+- One recap strip: Rules → ML → Deep learning → LLMs
+- Pill: "Follow for Day 4 · Learning AI in 100 days"
+- Handle @tech_decoded_daily
+
+SUGGESTED_CAPTION:
+Day 3 of Learning AI 🧭
+
+AI did not jump straight to chatbots. It moved in waves: hand-written rules, learning from data, deep neural nets + GPUs, then massive language models.
+
+If you understand the timeline, hype makes more sense — and you know what to learn next.
+
+Save this. Tomorrow we unpack why **data** is the real curriculum.
+
+SUGGESTED_HASHTAGS:
+#LearningAI #AIForBeginners #MachineLearning #DeepLearning #LLM #TechEducation #100DaysOfAI #AIHistory #DeveloperEducation #STEM

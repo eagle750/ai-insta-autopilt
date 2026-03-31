@@ -35,5 +35,12 @@ export interface IPublishProvider {
    * @param caption - The post caption text
    */
   publishReel(videoUrl: string, caption: string): Promise<PublishResult>;
+
+  /**
+   * Publish an Instagram Story (24h). Prefer **9:16** image or video; captions are not shown on stories via API.
+   * @param mediaUrl - Public URL (R2/CDN)
+   * @param mediaType - image (PNG/JPEG) or video (MP4)
+   */
+  publishStory(mediaUrl: string, mediaType: "image" | "video"): Promise<PublishResult>;
 }
 

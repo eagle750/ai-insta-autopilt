@@ -1,0 +1,80 @@
+Topic: **Claude Code for beginners** — how to actually start: install mental model, first repo session, safe habits, and what to learn next.
+
+Teach in **5 swipes** (exact order). Each body must be **many short lines** (use \n between lines). No stats array in JSON.
+
+1) **Hook — what you are starting**
+Heading: "CLAUDE CODE: START HERE (BEGINNER MAP)"
+Body lines (all must appear):
+Claude Code is not a random chat tab.\n
+It is an agent wired to your folder — reads files, proposes edits, runs commands.\n
+You stay in charge: review diffs before anything lands.\n
+Best first goal: ship one small change end-to-end (not a rewrite).\n
+You need: a real project folder + terminal + Anthropic access (plan limits apply).\n
+Install from Anthropic’s official Claude Code docs — follow the current steps there.\n
+If you only remember one line: plain-English outcome → plan → patch → you approve.\n
+Swipe: setup → first session → habits → level-up.
+
+2) **Before you type — 60-second setup checklist**
+Heading: "CHECKLIST BEFORE FIRST SESSION"
+Body:
+Open a git repo you own (clone if needed).\n
+Create a feature branch — never experiment only on main.\n
+Know how to run tests or build locally (npm test, pytest, etc.).\n
+Close secrets: do not paste API keys into prompts; use env files + .gitignore.\n
+Pick one bite-sized task: fix copy, add a test, refactor one file.\n
+Optional but huge: add CLAUDE.md with stack, commands, and how we ship here.\n
+Mental model: the agent is a junior who can edit fast — you are the senior reviewer.\n
+If the task is vague, the agent will guess — **tighten the ask first.**
+
+3) **First session script (copy this flow)**
+Heading: "YOUR FIRST 10 MINUTES"
+Body:
+cd into the project root.\n
+Start Claude Code the way the docs show for your OS.\n
+Say the outcome, not the keystrokes: “Add input validation on the signup form.”\n
+Let it propose a plan — skim for scope creep (too many files = pause).\n
+Inspect every diff — readability, edge cases, tests touched or missing.\n
+Run lint / tests / build after edits — red output goes back in as context.\n
+Accept changes in chunks — easier to undo than one giant blob.\n
+Commit with a real message — future you will search this.\n
+If stuck: paste the exact error + the file path — specificity beats “it broke.”\n
+Ship the small win; **iterate** on the next task tomorrow.
+
+4) **Habits that separate beginners from chaos**
+Heading: "RULES THAT KEEP YOU SAFE"
+Body:
+Scope small — one PR-sized story per session beats “redesign the app.”\n
+Trust, verify — generated code can be wrong; tests are your safety net.\n
+Read diffs like code review — naming, null checks, security footguns.\n
+Use the terminal loop — agent runs commands; you watch stdout/stderr.\n
+Branch + commit often — revert is your superpower.\n
+Document conventions once — CLAUDE.md beats repeating rules every prompt.\n
+Avoid drive-by deps — new packages need a reason + lockfile discipline.\n
+Privacy: scrub logs and PII before pasting errors into any AI.\n
+If output feels “too confident,” **ask for assumptions** before merging.
+
+5) **Level up — what to add next**
+Heading: "AFTER DAY 1: MAKE IT YOURS"
+Body:
+Skills — repeatable playbooks (e.g. how we write migrations here).\n
+MCP / tools — connect linters, docs, issue trackers where supported.\n
+Project rules — team standards in repo so every session starts aligned.\n
+Reviews — treat agent output like a teammate PR: comments, nits, fixes.\n
+Speed loop — fail test → paste failure → patch → green → commit.\n
+You are not “using AI” — you are running a dev workflow with an agent.\n
+Next homework: one feature branch, one merged PR, with tests green.\n
+Save this reel — beginners who review beat beginners who blindly apply.\n
+Follow for more decode-the-stack breakdowns.
+
+Insight line (single string for KEY TAKEAWAY frame):
+Claude Code is a repo-grounded coding agent: you describe outcomes, review every diff, run tests, and ship in small branches — then add Skills, MCP, and CLAUDE.md to scale your workflow.
+
+Visual hints for each frame: dense checklist UI, fake terminal + diff split, two-column “vague ask vs tight ask,” habit rule tiles with icons, Skills/MCP/tool row — **≥92% frame fill**, no empty vertical bands.
+
+SUGGESTED_CAPTION:
+Starting Claude Code as a total beginner? Treat it like a fast junior on your machine: small branch, tight goal, read every diff, run tests, then merge.
+
+The win is not “AI wrote code” — it is you shipping a real change with guardrails. What’s the first tiny task you’d give it in your repo?
+
+SUGGESTED_HASHTAGS:
+#ClaudeCode #Anthropic #AI #Coding #Developer #LearnToCode #TechTips #SoftwareEngineering #Programming #DevLife #BuildInPublic #TechDecoded

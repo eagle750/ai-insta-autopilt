@@ -1,0 +1,46 @@
+SINGLE-PAGE INFOGRAPHIC (one square 1:1 image — NOT a carousel). Layout must be a tight **3 columns × 4 rows = 12 cells** grid of equal cards on a light off-white / very light gray background. This is NOT "MANDATORY SINGLE INFOGRAPHIC BRIEF" bento — render as one dense poster.
+
+MAIN TITLE (top, full width, bold sans-serif):
+"Top 12 Microservices Patterns"
+Put a soft yellow / cream **highlight stroke or pill** behind the words "Microservices Patterns" (like a marker highlight), not a neon sticker.
+
+GRID RULES:
+- **Every cell filled** — no empty boxes, no placeholder rectangles.
+- Each card: **thin border** (#E0E0E0), **rounded corners** (~12–16px), **soft shadow**.
+- Card structure (same for all 12): **(a)** small **pastel header band** (vary colors: light blue, mint, pink, peach, lavender, orange, etc.), **(b)** bold title line "N. Name", **(c)** **tiny simple diagram** (flat boxes, arrows, cylinder for DB — flowchart style, minimal), **(d)** **one or two short lines** of body text (≤12 words per line), readable size.
+- **Typography:** crisp sans (Inter-like). Numbers 1–12 in order **row-major** (1–3 row1, 4–6 row2, …).
+- Footer: small handle placeholder text area — the image prompt should include the account handle from context once.
+
+EXACT TOPICS AND COPY TO INCLUDE (paraphrase slightly if needed for fit, but keep meaning):
+
+1. **API Gateway** — Diagram: Client → API Gateway → User / Order / Payment services. Text: A single entry point that routes client requests to the correct microservice.
+
+2. **Saga** — Diagram: Services A,B,C with orchestrator and compensate arrows. Text: Distributed transactions as steps with compensating actions for consistency.
+
+3. **Event Sourcing** — Diagram: Write model → Event store → Read model. Text: Store state as a sequence of events, not only the latest snapshot.
+
+4. **CQRS** — Diagram: separate write path vs read path/DB. Text: Split reads and writes for performance and scalability.
+
+5. **Service Discovery** — Diagram: services register to registry; consumer looks up. Text: Services register and discover each other without hardcoded addresses.
+
+6. **Strangler Fig** — Diagram: legacy monolith with new microservice alongside; gradual migration arrow. Text: Gradually replace a monolith by routing slices to new services.
+
+7. **Circuit Breaker** — Diagram: client → breaker → service; open/closed states. Text: Stop calling a failing dependency after a threshold to protect the system.
+
+8. **Bulkhead** — Diagram: separate pools/resources. Text: Isolate failure domains so one overload does not sink everything.
+
+9. **Database per Service** — Diagram: Service A/B/C each with own DB. Text: One database per service for independence and clearer boundaries.
+
+10. **Sidecar** — Diagram: main service + attached sidecar for logging/monitoring. Text: Run cross-cutting concerns beside the main service in a helper process.
+
+11. **Retry** — Diagram: retries 1,2,3 then fail/fallback. Text: Retry transient failures with backoff before giving up.
+
+12. **API Composition** — Diagram: client → composition layer aggregating User + Order + Payment. Text: Combine multiple backend calls into one response for the client.
+
+SUGGESTED_CAPTION:
+Save this: 12 microservices patterns every backend engineer should know — from API Gateway and Saga to Circuit Breaker and CQRS. Which one saved your system in production?
+
+Drop a comment: which pattern do you use most?
+
+SUGGESTED_HASHTAGS:
+#microservices #softwarearchitecture #systemdesign #backend #devops #coding #programming #softwareengineering #apis #distributedsystems #cloudcomputing #learntocode

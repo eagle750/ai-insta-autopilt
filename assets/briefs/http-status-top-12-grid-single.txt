@@ -1,0 +1,33 @@
+SINGLE-PAGE INFOGRAPHIC (one square 1:1 image — NOT a carousel). Layout must be a tight **3 columns × 4 rows = 12 cells** grid of equal cards on a light off-white / very light gray background. This is NOT "MANDATORY SINGLE INFOGRAPHIC BRIEF" bento — render as one dense poster.
+
+MAIN TITLE (top, full width, bold sans-serif):
+"Top 12 HTTP Status Codes"
+Add a soft **highlight stroke or pill** behind "HTTP Status Codes" (marker style, not neon).
+
+GRID RULES:
+- **Every cell filled** — no empty boxes.
+- Each card: thin border, rounded corners, soft shadow; **pastel header bands** (vary colors across cards).
+- Structure per card: **(a)** header with **large code number** (e.g. 404), **(b)** **short name** (e.g. Not Found), **(c)** tiny diagram or icon hint (browser, server, lock, redirect arrow — flat, minimal), **(d)** **one line** what it means for a developer.
+- Numbers **1–12** in order row-major; the **HTTP code** is the hero in each cell (not the grid index).
+- Footer: account handle once, small.
+
+CONTENT — use these twelve (exact codes and intent):
+
+1. **200 OK** — Request succeeded; response has the resource.
+2. **201 Created** — Resource was created (POST success).
+3. **204 No Content** — Success with no body (often DELETE or update).
+4. **301 Moved Permanently** — URL changed permanently; update bookmarks.
+5. **302 Found** — Temporary redirect; check Location header.
+6. **400 Bad Request** — Malformed request; fix client payload/params.
+7. **401 Unauthorized** — Authentication required or failed.
+8. **403 Forbidden** — Authenticated but not allowed for this resource.
+9. **404 Not Found** — Resource does not exist at this URL.
+10. **429 Too Many Requests** — Rate limited; back off and retry.
+11. **500 Internal Server Error** — Server blew up; check server logs.
+12. **503 Service Unavailable** — Temporarily down/overloaded; retry later.
+
+SUGGESTED_CAPTION:
+Bookmark this: 12 HTTP codes you will see in real APIs — from 200 and 201 to 429 and 503. Which one do you debug most often?
+
+SUGGESTED_HASHTAGS:
+#webdevelopment #http #restapi #backend #frontend #coding #programming #softwareengineering #learntocode #devtools #api #javascript

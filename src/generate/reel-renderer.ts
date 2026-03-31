@@ -5,12 +5,23 @@ import puppeteer from "puppeteer";
 import { spawn } from "child_process";
 import fs from "fs/promises";
 import path from "path";
+import { resolveReelRendererMode } from "../config";
 
 const VIEW_W = 1080;
 const VIEW_H = 1920;
 const FONT_WAIT_MS = 1200;
-const SEGMENT_SEC = 3;
 const FADE_SEC = 0.5;
+
+/** Seconds per still before crossfade (override with REEL_SEGMENT_SEC). Puppeteer HTML defaults a bit longer — dense text. */
+export function resolveReelSegmentSec(): number {
+  const raw = process.env.REEL_SEGMENT_SEC?.trim();
+  if (raw) {
+    const n = parseFloat(raw);
+    if (Number.isFinite(n)) return Math.min(10, Math.max(1.5, n));
+  }
+  return resolveReelRendererMode() === "puppeteer" ? 4 : 3;
+}
+
 const SINGLE_FRAME_SEC = 5;
 
 function runFfmpeg(args: string[]): Promise<void> {
@@ -30,12 +41,12 @@ function runFfmpeg(args: string[]): Promise<void> {
   });
 }
 
-function buildXfadeFilter(n: number): string {
+function buildXfadeFilter(n: number, segmentSec: number): string {
   if (n < 2) return "";
   const parts: string[] = [];
   let prev = "[0:v]";
   for (let i = 1; i < n; i++) {
-    const offset = (SEGMENT_SEC - FADE_SEC) * i;
+    const offset = (segmentSec - FADE_SEC) * i;
     const out = i === n - 1 ? "[vout]" : `[vx${i}]`;
     parts.push(
       `${prev}[${i}:v]xfade=transition=fade:duration=${FADE_SEC}:offset=${offset.toFixed(2)}${out}`
@@ -50,7 +61,8 @@ function buildXfadeFilter(n: number): string {
  */
 export async function stitchReelFromPngPaths(
   pngPaths: string[],
-  outputPath: string
+  outputPath: string,
+  segmentSec: number = resolveReelSegmentSec()
 ): Promise<Buffer> {
   const n = pngPaths.length;
   if (n === 0) {
@@ -79,11 +91,11 @@ export async function stitchReelFromPngPaths(
   } else {
     const args: string[] = ["-y"];
     for (const p of absPaths) {
-      args.push("-loop", "1", "-t", String(SEGMENT_SEC), "-i", p);
+      args.push("-loop", "1", "-t", String(segmentSec), "-i", p);
     }
     args.push(
       "-filter_complex",
-      buildXfadeFilter(n),
+      buildXfadeFilter(n, segmentSec),
       "-map",
       "[vout]",
       "-c:v",

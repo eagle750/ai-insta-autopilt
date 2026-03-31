@@ -1,9 +1,6 @@
 /** What this posting slot publishes (set per slot in `postingSlots`). */
 export type FeedFormat = "single" | "carousel" | "reel";
 
-/** Gemini single-image look (`carousel` / `reel` stay dark neon unless you extend prompts). */
-export type FeedTheme = "dark" | "light";
-
 /** Planner / JSON contract — derived from `FeedFormat`. */
 export type ContentType = "infographic" | "reel_script";
 
@@ -16,11 +13,6 @@ export interface PostingSlot {
    * Ignored for `single` and `reel`.
    */
   carouselSlides?: number;
-  /**
-   * For `format === "single"` + Gemini: `light` = warm off-white editorial cards; `dark` = neon-on-navy.
-   * Defaults to `feedDefaults.theme` when omitted.
-   */
-  theme?: FeedTheme;
 }
 
 /** Map slot format → topic-planner slot type */
@@ -52,15 +44,15 @@ export const AGENT_CONFIG = {
    * Cron times must match .github/workflows if you use Actions.
    */
   postingSlots: [
-    { index: 0, time: "09:00", format: "single" as const, theme: "light" as const },
-    { index: 1, time: "13:00", format: "carousel" as const, carouselSlides: 3 },
+    { index: 0, time: "09:00", format: "single" as const },
+    {
+      index: 1,
+      time: "13:00",
+      format: "carousel" as const,
+      carouselSlides: 3,
+    },
     { index: 2, time: "19:00", format: "reel" as const },
   ] satisfies PostingSlot[],
-
-  /** Default Gemini palette for feed singles when a slot omits `theme`. */
-  feedDefaults: {
-    theme: "dark" as FeedTheme,
-  },
 
   /** Default swipe length when a slot is `carousel` and `carouselSlides` is omitted. */
   carouselDefaults: {
@@ -166,7 +158,50 @@ export function resolveCarouselSlides(slot: PostingSlot): number {
   return slot.carouselSlides ?? AGENT_CONFIG.carouselDefaults.slides;
 }
 
-/** Theme for Gemini single-image posts only (see `PostingSlot.theme`). */
-export function resolveFeedTheme(slot: PostingSlot): FeedTheme {
-  return slot.theme ?? AGENT_CONFIG.feedDefaults.theme;
+/**
+ * Documented “canvas fill” targets used in prompts (Claude + Gemini suffix). Not a runtime metric — models follow prose.
+ * @see `src/create/image-prompt-writer.ts` — `fullPageCheatSheetRules`, mandatory-brief density line
+ * @see `src/generate/ai-image-renderer.ts` — `imagePromptSuffix`
+ * @see `src/create/copy-review.ts` — optional ~88–96% wording for mandatory briefs
+ */
+export const FEED_IMAGE_DENSITY = {
+  /** `fullPageCheatSheetRules` — global cheat-sheet target */
+  cheatSheetMin: 0.96,
+  cheatSheetMax: 0.99,
+  /** Mandatory carousel brief (Claude `densityRule` in `generateCarouselImagePack`) */
+  mandatoryBriefMin: 0.9,
+  mandatoryBriefMax: 0.98,
+  /** Non-mandatory carousel slides */
+  carouselLooseMin: 0.88,
+  carouselLooseMax: 0.97,
+  /** Gemini `imagePromptSuffix` floor */
+  geminiSuffixMin: 0.96,
+} as const;
+
+/**
+ * Reel video frames only — does **not** affect carousels or singles.
+ * - **`gemini`** (default): AI-generated 9:16 frames (variable layout).
+ * - **`puppeteer`**: HTML/CSS → PNG → ffmpeg — **strict alignment**, no missing boxes from diffusion.
+ */
+export type ReelRendererMode = "gemini" | "puppeteer";
+
+export function resolveReelRendererMode(): ReelRendererMode {
+  const raw =
+    process.env.REEL_RENDERER?.trim().toLowerCase() ||
+    process.env.REEL_RENDER_MODE?.trim().toLowerCase() ||
+    "";
+  if (
+    raw === "puppeteer" ||
+    raw === "html" ||
+    raw === "deterministic" ||
+    raw === "css"
+  ) {
+    return "puppeteer";
+  }
+  const force = process.env.REEL_FORCE_PUPPETEER?.trim().toLowerCase() ?? "";
+  if (force === "1" || force === "true" || force === "yes") {
+    return "puppeteer";
+  }
+  return "gemini";
 }
+

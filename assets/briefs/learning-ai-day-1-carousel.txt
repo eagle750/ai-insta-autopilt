@@ -1,0 +1,67 @@
+Learning AI in 100 Days — Day 1. LIGHT EDITORIAL THEME ONLY: warm off-white background, white/light cards, soft shadows, charcoal text; accents indigo, coral, and teal (no neon, no dark void). Friendly beginner tone.
+
+**CRITICAL — visible text rules:** Every slide must be **dense** (panels, bullets, icons, footers); **≥85% of the square** is content. **Never** paint hash-and-hex color codes on the image — only human-readable words. **Never** use the word "ZOOM" in any headline unless this file explicitly contains it (it does not).
+
+SLIDE 1/5 — Full map (cover + bird's-eye)
+- Badge: "Slide 1/5" (small, muted).
+- Eyebrow: "DAY 1 OF LEARNING AI"
+- Main title (large): "WHAT IS AI, REALLY?"
+- Subtitle: "You're already surrounded by it — here's the honest definition."
+- **Dense diagram** (four connected zones, each zone is a rounded card with border):
+  (1) Zone title "TASKS" + 4 micro-labels: "speech", "recommendations", "Q&A", "vision"
+  (2) Zone "HUMAN-LIKE JUDGMENT" + short line: "choices that usually need a person"
+  (3) Zone "NOT MAGIC" + 3 bullets: "math & rules", "lots of examples", "computer power"
+  (4) Zone "PATTERNS" with arrow to "PREDICT OR GENERATE" + tiny examples: "spam / not spam", "next word", "image caption"
+- Footer strip: "100-day series · swipe for the breakdown →"
+- Handle @tech_decoded_daily bottom corner, muted.
+
+SLIDE 2/5 — The definition
+- Badge: "Slide 2/5"
+- Title: "WHAT WE MEAN BY 'AI'"
+- Subtitle: "One sentence, then examples"
+- **Large center card** with exact line: "AI = systems that do tasks that usually need human-like judgment"
+- **Three mini-cards** under it: (A) "Voice assistant" + sub "hear → intent"; (B) "Recommendations" + sub "your past behavior"; (C) "Chat answers" + sub "likely next words"
+- **Right sidebar** teal accent: "Still software" / "Not consciousness or feelings"
+- **Footer note:** "If it predicts, classifies, or generates — it's probably ML/AI under the hood"
+- Handle @tech_decoded_daily
+
+SLIDE 3/5 — Narrow AI (what we use today)
+- Badge: "Slide 3/5"
+- Title: "NARROW AI — ONE JOB, DONE WELL"
+- Subtitle: "This is 99% of what you actually use"
+- **Left column card "EVERYDAY EXAMPLES":** bullets: spam filter, face unlock, autocorrect, map ETA, fraud alert, photo tags
+- **Right column card "NOT A PRODUCT (YET)":** 2 lines: "General AI / AGI" + "Still research — not something you 'buy' off the shelf"
+- **Bottom coral banner:** "Set expectations: powerful, but specialized"
+- **Small callout box:** "Same word 'AI' — very different capabilities"
+- Handle @tech_decoded_daily
+
+SLIDE 4/5 — How it works (math + data + compute)
+- Badge: "Slide 4/5"
+- Title: "THE RECIPE (STILL OVERSIMPLIFIED, BUT TRUE)"
+- Subtitle: "Three ingredients every time"
+- **Three equal tall cards** left-to-right:
+  (1) "ALGORITHMS" — bullets: "rules for learning", "neural nets", "loss & update steps"
+  (2) "DATA" — bullets: "text, images, clicks", "labels when supervised", "more diverse → often better"
+  (3) "COMPUTE" — bullets: "GPUs / chips", "training is heavy", "your phone runs the small model"
+- **Full-width band below cards** with exact phrase: "trained on examples or rules"
+- **Tiny footnote row:** "Quality in = quality out · garbage data → garbage behavior"
+- Handle @tech_decoded_daily
+
+SLIDE 5/5 — Takeaway + CTA
+- Badge: "Slide 5/5"
+- Title: "TODAY'S TAKEAWAY"
+- **Hero line (large):** "AI learns patterns from data to predict or generate"
+- **2×2 mini-grid** of recap chips: "Not magic", "Mostly narrow AI", "Needs data", "Gets wrong sometimes"
+- Subline: "Tomorrow: narrow vs general — without the hype"
+- **Full-width indigo-soft pill:** "Follow for Day 2 · save this carousel"
+- Handle @tech_decoded_daily
+
+SUGGESTED_CAPTION:
+Day 1 of Learning AI 🚀
+
+If "AI" still feels like a buzzword, start here: what it actually is, what today's tech can (and can't) do, and the simple recipe behind the hype — patterns from data, not magic.
+
+Swipe through the map → each slide adds detail → save for the 100-day journey.
+
+SUGGESTED_HASHTAGS:
+#LearningAI #AIForBeginners #ArtificialIntelligence #TechEducation #100DaysOfAI #MachineLearning #TechTips #DeveloperLife #AIExplained #STEM

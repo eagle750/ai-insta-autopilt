@@ -1,0 +1,70 @@
+Topic: **Day 3 of Learning AI** — A 60-second history: rules → machine learning → deep learning → LLMs (maximum information per frame).
+
+Teach in **5 swipes** (exact order). Each body must be **many short lines** (use \\n). No stats array.
+
+1) **Hook + map**
+Heading: "DAY 3: AI HISTORY IN 60 SECONDS"
+Body lines (all must appear):
+There is no single "AI moment."\n
+Progress came in waves — each wave unlocked the next.\n
+Wave A — Rules written by humans\n
+Wave B — Patterns learned from data\n
+Wave C — Deep nets + scale compute\n
+Wave D — Massive models (LLMs)\n
+Mental model: "smarter systems = data + algorithms + compute + engineering"\n
+Swipe: one era per frame →\n
+If you know the timeline, hype is easier to decode.
+
+2) **Rules era**
+Heading: "WAVE 1: RULES & EXPERT SYSTEMS"
+Body:
+Engineers encoded decisions manually.\n
+Classic pattern: if-then rules and decision trees.\n
+Example: spam heuristics ("FREE!!!" in subject)\n
+Worked when the world was simple and stable.\n
+Failure mode: brittle — new fraud styles break rules.\n
+Cost: endless rule maintenance.\n
+Lesson: rules scale poorly in messy reality.\n
+This era taught us: knowledge can be programmed — but not everything.
+
+3) **Machine learning era**
+Heading: "WAVE 2: LEARN FROM DATA"
+Body:
+Instead of writing every rule, learn from examples.\n
+Supervised learning: input + label pairs.\n
+Unsupervised: find structure without labels.\n
+Key idea: generalization — perform on new data.\n
+Enables: ranking, recommendations, classification.\n
+Still needs: features, data quality, evaluation.\n
+Big shift: the program is implied by data + training.\n
+This is where "AI" starts feeling statistical.
+
+4) **Deep learning + scale**
+Heading: "WAVE 3: DEEP LEARNING + BIG DATA"
+Body:
+Neural networks with many layers learn hierarchies.\n
+Breakthrough domains: vision, speech, early NLP.\n
+Why now: bigger datasets + GPUs + better methods.\n
+Representation learning: fewer hand-crafted features.\n
+Tradeoffs: data hunger, compute cost, tuning.\n
+Sets the stage: models can absorb raw signals.\n
+This wave made "AI products" feel possible at scale.
+
+5) **LLM era + takeaway**
+Heading: "WAVE 4: LLMS + YOUR TAKEAWAY"
+Body:
+Train huge models on broad text — predict + generate.\n
+Products: assistants, coding help, search augmentation.\n
+Caveat: fluent ≠ always correct — verify important outputs.\n
+Progress recipe (memorize this):\n
+• better algorithms\n
+• more + better data\n
+• more compute (chips, clusters)\n
+• serious engineering (evals, safety, UX)\n
+Next on the series: why data is the real curriculum.\n
+Save this reel — Day 4 drops tomorrow.
+
+Insight line (single string for KEY TAKEAWAY frame):
+AI advanced through waves — rules, then learning from data, then deep nets at scale, then huge language models — always driven by data, algorithms, compute, and engineering.
+
+Visual hints: packed timeline ribbons, era comparison tables, dense bullet walls, mini stack diagrams — **no empty margins**.

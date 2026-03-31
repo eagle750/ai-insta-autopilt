@@ -1,0 +1,73 @@
+Best plugins and extensions for Claude Code — blueprint / planning-poster style. VISUAL_THEME=blueprint_grid applies (grid paper, serif headline, orange + steel-blue accents, dark charcoal callout bands with white text, white cards, dense layout).
+
+CRITICAL:
+- No slide counters on the image (no 1/6, no Slide X/Y).
+- No hash-hex printed as text. Perfect spelling.
+- At least 90% frame fill every slide. Handle @tech_decoded_daily footer.
+
+SLIDE 1/6 — Cover + map
+- Eyebrow (small caps, steel blue): "CLAUDE CODE · TOOLING"
+- Serif headline: "Best Plugins & Extensions to Ship Faster"
+- Italic serif sub: "MCP, skills, and the glue that keeps agents safe"
+- Dark charcoal PRO TIP band (white text): "Prefer read-only tools first — widen permissions only when a task truly needs them."
+- Two-column white cards below:
+  - Left "WHAT WE MEAN": MCP servers · Skills folders · Project rules files · Shell workflows
+  - Right "WHY IT MATTERS": less copy-paste · fewer mistakes · repeatable setup
+- Orange thin rule under eyebrow. Orange pill footer: "Swipe for more →"
+- @tech_decoded_daily
+
+SLIDE 2/6 — MCP servers (the big lever)
+- Eyebrow: "MODEL CONTEXT PROTOCOL"
+- Headline: "MCP: Give Claude Real Tools"
+- Body: two columns — Left "GOOD FIRST SERVERS" bullets: filesystem (scoped paths) · fetch/web (allowlist hosts) · docs/wiki internal · database read-only. Right "GUARDRAILS" bullets: least privilege · secrets never in prompts · log tool calls in dev
+- Dark band: "PRO TIP — One MCP at a time when debugging failures."
+- Mini diagram: Request → Tool router → API → Verified result
+- @tech_decoded_daily
+
+SLIDE 3/6 — Skills & project memory
+- Eyebrow: "SKILLS & MEMORY"
+- Headline: "Skills Folders + Project Rules"
+- Two cards: "SKILLS" — reusable playbooks (lint fix, release checklist, incident triage). "CLAUDE.MD / PROJECT DOCS" — stack, commands, test runner, folder map, naming conventions
+- Orange bullets in left card, blue bullets in right card
+- Dark band: "PRO TIP — Treat project docs like onboarding for your future self."
+- @tech_decoded_daily
+
+SLIDE 4/6 — Quality gates (lint, test, typecheck)
+- Eyebrow: "QUALITY GATES"
+- Headline: "Wire Linters & Tests Into the Loop"
+- Use exactly a 2×3 grid (six cells, two rows, three columns). Each cell is one rounded white box with one orange bullet dot plus this exact label text (no empty cells):
+  Row 1 left: "ESLint or Ruff"
+  Row 1 center: "Prettier / format"
+  Row 1 right: "Typecheck"
+  Row 2 left: "Unit tests"
+  Row 2 center: "Integration tests"
+  Row 2 right: "Build step"
+- Full-width strip below grid: "Ask for diffs, run commands, reject if red"
+- Dark band: "PRO TIP — Small patches beat giant rewrites when tests fail."
+- @tech_decoded_daily
+
+SLIDE 5/6 — Git, PRs, reviews
+- Eyebrow: "SHIP PATH"
+- Headline: "Git + PR Workflow Helpers"
+- Bullets: feature branches · conventional commits · `git diff` before accept · PR description draft · optional CI status via terminal
+- Two mini strips: "Before merge" / "After merge" with 3 bullets each
+- Dark band: "PRO TIP — Never let an agent push without your review on risky repos."
+- @tech_decoded_daily
+
+SLIDE 6/6 — Starter stack + save
+- Eyebrow: "YOUR STARTER STACK"
+- Headline: "Copy This Checklist"
+- Exactly 2×3 grid (six cells, no empty cells). Row 1: "MCP read-only" · "Skills pack" · "Project rules file". Row 2: "Lint script" · "Test script" · "Secret scan habit"
+- Large serif: "Save this carousel"
+- Orange pill: "Follow for more Claude Code breakdowns →"
+- @tech_decoded_daily
+
+SUGGESTED_CAPTION:
+Claude Code gets dangerous in a good way when you tool it properly.
+
+This carousel maps the best categories of extensions: MCP servers, skills and project rules, lint and test gates, and a safe git and PR loop — so you ship faster without losing control.
+
+Save this. Tell me which stack you run (MCP names optional).
+
+SUGGESTED_HASHTAGS:
+#ClaudeCode #MCP #AIAgents #DeveloperTools #SoftwareEngineering #DevOps #CodingTips #BuildInPublic #TechEducation #Programming

@@ -8,7 +8,14 @@
     "dev": "tsx watch src/index.ts",
     "preview": "tsx src/preview.ts",
     "preview:ai": "tsx src/preview-ai.ts",
-    "init-db": "tsx src/storage/init.ts"
+    "sample:ai-video": "tsx src/sample-ai-video.ts",
+    "video:avatar-tech": "tsx src/sample-ai-video.ts",
+    "video:long-plan": "tsx src/long-video/plan-long-video.ts",
+    "video:long-generate": "tsx src/long-video/generate-long-video.ts",
+    "video:one-segment": "tsx src/long-video/one-segment-demo.ts",
+    "init-db": "tsx src/storage/init.ts",
+    "publish:pending": "tsx src/approve-pending-publish.ts",
+    "prompt:qc": "tsx src/scan-image-prompt.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.80.0",

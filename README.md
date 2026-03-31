@@ -4,13 +4,13 @@ Pipeline: **discover topics** → **plan slot** → **Claude** writes content �
 
 ### Schedule: single vs carousel vs reel (`src/config.ts`)
 
-Edit **`AGENT_CONFIG.postingSlots`**: each entry has **`format`**: **`"single"`** (one square image), **`"carousel"`** (swipe post; optional **`carouselSlides`**, default from **`carouselDefaults.slides`**), or **`"reel"`** (vertical video). For **`single`** + Gemini, optional **`theme`**: **`"light"`** (warm off-white editorial) or **`"dark"`** (neon-on-navy); if omitted, uses **`feedDefaults.theme`**.
+Edit **`AGENT_CONFIG.postingSlots`**: each entry has **`format`**: **`"single"`**, **`"carousel"`** (optional **`carouselSlides`**), or **`"reel"`**. **Visual theme is light editorial only** (warm off-white cards, indigo/coral/teal accents) for singles, carousels, reel frames, and story stills — no dark/neon mode.
 
 Example:
 
 ```ts
 postingSlots: [
-  { index: 0, time: "09:00", format: "single", theme: "light" },
+  { index: 0, time: "09:00", format: "single" },
   { index: 1, time: "13:00", format: "carousel", carouselSlides: 3 },
   { index: 2, time: "19:00", format: "reel" },
 ],
@@ -21,9 +21,30 @@ postingSlots: [
 - **`reel`:** `writeReelVideoPlan` → frames → MP4 → optional **background music** (ffmpeg) → `publishReel`.
 - Gemini failure on feed slots → Puppeteer **single** template only.
 
-**Env:** `GEMINI_API_KEY`, optional **`GEMINI_IMAGE_MODEL`**, **`GEMINI_IMAGE_SIZE`** (`1K` \| `2K` \| `4K`, default `4K`), optional **`GEMINI_CAROUSEL_SLIDES`** override for carousel slots. **`POSTING_SLOT=0|1|2`** forces a slot index for local tests. **`FORCE_TOPIC="…"`** locks the planner to that theme (e.g. AI architecture of different products); trending is optional context only.
+**Local AI video (Veo, not published):** `npm run sample:ai-video` or **`npm run video:avatar-tech`** — **~5s** (default) vertical clip with a **fixed text “avatar”** (teen host + full room) explaining a **tech topic**. Set **`SAMPLE_VIDEO_TOPIC`** or **`VIDEO_TOPIC`**. Optional **`AVATAR_IMAGE_PATH`**, **`SAMPLE_VIDEO_DURATION`** (4–8 target; API may use 6/8 + ffmpeg trim). See **`assets/avatar/README.md`**.
+
+**One Veo segment (test quality):** **`npm run video:one-segment`** — single **~6s** clip with a **diagram-heavy RAG prompt** (documents → particles → embedding dots → query + nearest neighbors), **silent AAC** (no Veo garbage audio unless **`VEO_GENERATE_AUDIO=1`**), long-form **negative prompt**. Output **`output/one-segment-rag.mp4`**. Override with **`ONE_SEGMENT_PROMPT`**, **`ONE_SEGMENT_SECONDS`**, **`ONE_SEGMENT_OUT`**.
+
+**~30s multi-segment video (plan → approve → generate):**
+1. **`npm run video:long-plan`** — Claude writes **`output/long-video-plan.json`** and prints a **title / logline / 5 beats** (no Veo yet). Prompts must include **on-screen / hologram diagrams**, not talking-head-only. Optional **`LONG_VIDEO_TOPIC`** to steer the idea.
+2. You **approve** the idea (in chat or by editing the JSON if you want).
+3. **`npm run video:long-generate`** — **5× Veo** (~6s each, stitched ≈30s) → **`output/long-video-final.mp4`**. Set **`LONG_VIDEO_OUT`** to change path. **5× Veo cost** + needs **`GEMINI_API_KEY`** (and **`ANTHROPIC_API_KEY`** for step 1).
+
+Veo is **paid**; [video docs](https://ai.google.dev/gemini-api/docs/video).
+
+**Env:** `GEMINI_API_KEY`, optional **`GEMINI_IMAGE_MODEL`**, **`GEMINI_IMAGE_SIZE`** (`1K` \| `2K` \| `4K`, default `4K`), optional **`GEMINI_CAROUSEL_SLIDES`** override for carousel slots. **`POSTING_SLOT=0|1|2`** forces a slot index for local tests. **`FORCE_TOPIC="…"`** locks the planner to that theme (e.g. AI architecture of different products); trending is optional context only. **`CAROUSEL_BRIEF_FILE=assets/briefs/your.txt`** appends a mandatory per-slide brief for exact carousel replays (see `assets/briefs/oauth-2-zoom-carousel-light-replay.txt`).
+
+**Reels:** **`REEL_BRIEF_FILE=assets/briefs/your.txt`** loads a mandatory teaching outline (exactly **5** dense slides + insight; omit stats). **`REEL_DENSE_REEL_UI=1`** (or setting `REEL_BRIEF_FILE`) adds **full-frame + mock editor/terminal/Git UI** instructions to each Gemini reel frame. Example: `POSTING_SLOT=2` with `FORCE_TOPIC` + `REEL_BRIEF_FILE=assets/briefs/claude-code-reel-brief.txt`.
 
 **Reels + music:** Set **`REEL_BACKGROUND_MUSIC`** to a path of an **MP3/M4A/WAV** you have rights to (e.g. `assets/music/bed.mp3`). ffmpeg loops it to the video length, mixes at low volume, and fades in/out. Tune with **`REEL_MUSIC_VOLUME`** (`0.12` or `12` for 12%). See `assets/music/README.md`. Reel copy respects **`FORCE_TOPIC`** and uses extra structure when the planned category is **`ai_architecture`**.
+
+**Instagram Stories (24h):**
+- **`STORY_ONLY=1`** — publish **only** a Story (one **3:4** Gemini still from hook + topic). **No feed post, no carousel, no reel.** Use with `POSTING_SLOT=…` only to pick slot index for logging/R2 paths; nothing hits the grid.
+- **`POST_INSTAGRAM_STORY=1`** — **after** a normal run, also post a story (reel → same MP4 as story; single/carousel → extra 3:4 still). Do **not** use this if you want story-only.
+
+Captions are **not** shown on stories via the API. Late.dev: `contentType: "story"`; Meta: `media_type: STORIES`.
+
+**Copy review (spelling / grammar) before Gemini:** Enabled by default. After planning, **Claude** cleans `hook`, `topic`, and `angle`. **Stories** get **`storySelfContainedCopy`**: **headline + lead + 3 bullets + takeaway** (self-contained, dense layout) rendered verbatim in the graphic. **Singles & carousels** get the full **Gemini image prompt** proofread. Set **`SKIP_COPY_REVIEW=1`** to disable (not recommended). See `src/create/copy-review.ts`.
 
 **SDK:** This repo uses **`@google/genai`** (current JS SDK for native image output). The older `@google/generative-ai` package does not expose the same image modality API.
 

@@ -1,0 +1,67 @@
+SINGLE-PAGE INFOGRAPHIC (one square 1:1 image — NOT a carousel). Build a **3 columns × 3 rows = 9 equal cards** grid on a light off-white background.
+
+MAIN TITLE:
+"9 AI Architecture Blocks (Text-First)"
+Add a subtle yellow marker highlight behind "AI Architecture".
+
+STRICT LAYOUT RULES:
+- Exactly **9 cards** only (no 10th/extra mini card).
+- **Fill every card with text**: title + 3 short bullets.
+- No empty whitespace-heavy cards; no huge icons replacing text.
+- Keep typography crisp and readable; compact spacing.
+- Pastel header strip per card, thin border, rounded corners, soft shadow.
+
+CARD CONTENT (row-major, 1→9):
+
+1) Client Layer
+- Web/mobile sends user intent
+- Never expose model API keys
+- Capture session + user metadata
+
+2) API Gateway
+- Auth, rate limits, routing
+- Request validation + quotas
+- Central entry for AI endpoints
+
+3) Orchestrator / Agent
+- Plans step-by-step actions
+- Chooses retrieve/tool/model path
+- Merges tool outputs into response
+
+4) Prompt Builder
+- System policy + user context
+- Injects memory and constraints
+- Produces final model-ready prompt
+
+5) Retriever (RAG)
+- Query expansion + retrieval
+- Fetch top relevant knowledge chunks
+- Ground answers in trusted docs
+
+6) LLM Inference
+- Generates reasoning + output text
+- Supports structured JSON modes
+- Runs behind your backend only
+
+7) Tool / Function Calls
+- Model emits typed call arguments
+- Executes DB/API/business actions
+- Returns results back to model
+
+8) Guardrails + Safety
+- Input moderation and jailbreak checks
+- Output validation + redaction
+- Enforce policy before response
+
+9) Observability + Eval
+- Trace retrieve→model→tool chain
+- Log latency, cost, failures
+- Run eval sets for regressions
+
+SUGGESTED_CAPTION:
+This is the 9-block AI architecture I use for production-style apps: gateway, orchestration, retrieval, model, tools, and safety.
+
+Save this map and use it as your AI system checklist.
+
+SUGGESTED_HASHTAGS:
+#ai #llm #rag #softwarearchitecture #systemdesign #backend #developers #machinelearning #promptengineering #engineering #tech #buildinpublic

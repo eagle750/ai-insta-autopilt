@@ -1,0 +1,44 @@
+SINGLE-PAGE INFOGRAPHIC (one square 1:1 image — NOT a carousel). One dense **3 columns × 4 rows = 12 cards** grid on light off-white / cool gray. Theme: **AI product architecture** — each cell is a **tiny architecture snippet** (boxes, arrows, cylinders, clouds — flat vector, minimal).
+
+MAIN TITLE:
+"12 AI Architecture Building Blocks"
+Soft yellow/cream **marker highlight** behind "AI Architecture" (subtle, not neon).
+
+GRID RULES:
+- **No empty cells.** Every card: pastel header band (vary colors), **bold block name**, **micro-diagram** (2–6 shapes max), **one short line** (≤14 words) explaining the role in the system.
+- Diagrams: **horizontal flow left→right** or **stack top→bottom**; use simple rectangles for services, cylinder for DB, cloud for external API, dashed box for sandbox.
+- Typography: crisp sans; spell acronyms correctly (RAG, LLM, API).
+
+12 CARDS (row-major order):
+
+1) **Client / App** — Phone or browser → your backend. Text: Entry point; never call the model secret key from here.
+
+2) **API Gateway** — Client → gateway → services. Text: Auth, rate limits, routing to AI routes.
+
+3) **Orchestrator / Agent** — Planner box with branches to tools. Text: Decides steps: retrieve, call tools, then answer.
+
+4) **LLM Inference** — Box labeled Model with GPU hint. Text: Core text generation; keep behind your API.
+
+5) **Prompt + Context Assembler** — Chunks merge into one prompt bubble. Text: Builds the final prompt from policy + memory + user message.
+
+6) **RAG — Retriever** — Query → embed → vector search → chunks. Text: Pulls relevant docs before generation.
+
+7) **Embeddings Service** — Text in → vector out. Text: Turns queries and documents into vectors for search.
+
+8) **Vector Database** — Cylinder with nearest-neighbor arrows. Text: Stores embeddings; similarity search at scale.
+
+9) **Tool / Function Layer** — Model → JSON args → API box. Text: Structured calls to your DB, payments, or internal APIs.
+
+10) **Guardrails** — Input/output filters around model. Text: Block unsafe input; validate and redact output.
+
+11) **Observability** — Traces/logs/metrics fan out. Text: Trace IDs across retrieve → model → tools; catch drift and errors.
+
+12) **Human-in-the-loop** — Queue or reviewer icon. Text: Escalate low-confidence or sensitive actions before they execute.
+
+SUGGESTED_CAPTION:
+A simple map of how AI features are wired in production — from gateway and RAG to guardrails and observability. Save this for your next system design.
+
+Which block do you want a deep-dive diagram for next?
+
+SUGGESTED_HASHTAGS:
+#ai #machinelearning #systemdesign #softwarearchitecture #llm #rag #vectordatabase #backend #developers #cloud #engineering #tech

@@ -1,0 +1,31 @@
+SINGLE-PAGE INFOGRAPHIC (one square 1:1 image — NOT a carousel). Build a tight 3 columns × 4 rows = 12 cards grid on a light off-white background.
+
+MAIN TITLE:
+"Top 12 AI Concepts Developers Should Know"
+Use a soft yellow marker-style highlight behind "AI Concepts".
+
+GRID STYLE:
+- Every card must be filled (no empty cells).
+- Each card contains: concept name, tiny icon/mini diagram hint, one short plain-English line.
+- Keep copy crisp and readable; no paragraph blocks.
+- Vary pastel header bands per card; thin borders, subtle shadows, rounded corners.
+
+12 CARDS (use this order):
+1) Prompt Engineering — Writing clear instructions to steer model output.
+2) RAG (Retrieval-Augmented Generation) — Fetch trusted data before generation.
+3) Embeddings — Turn text into vectors for semantic search.
+4) Vector Database — Store and query embeddings by similarity.
+5) Fine-Tuning — Train a base model on your specific examples.
+6) Context Window — Maximum input tokens a model can process.
+7) Hallucination — Confident but wrong model output.
+8) Temperature — Controls randomness and creativity in responses.
+9) Guardrails — Rules and checks to keep outputs safe.
+10) Function Calling — Let models trigger tools/APIs with structured args.
+11) Agent Workflow — Multi-step plan-act-check loop using tools.
+12) Evaluation (Eval) — Measure quality with test prompts and scoring.
+
+SUGGESTED_CAPTION:
+Save this: 12 AI concepts every developer should understand before shipping AI features. Which one should we explain next with examples?
+
+SUGGESTED_HASHTAGS:
+#ai #machinelearning #llm #generativeai #developers #softwareengineering #promptengineering #rag #vectordatabase #buildinpublic #coding #tech
