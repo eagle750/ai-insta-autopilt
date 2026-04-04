@@ -1,0 +1,62 @@
+Day 5 of Learning AI — Algorithm vs model (the recipe vs the cake). LIGHT EDITORIAL THEME (warm off-white, white/light cards, charcoal text, soft indigo / coral / teal accents). **Dense infographic: ≥90% frame fill** per slide — stacked bands, 2-column panels, chip rows, narrow keyword rail where noted. **One primary headline** per slide (no duplicate title stacks / ghosted watermarks).
+
+CRITICAL:
+- **No slide-number text** on any image (no "Slide 1/6", no counters).
+- No raw hex strings as visible labels.
+- Perfect spelling and grammar.
+- **No vertical / rotated-90° text** on left or right edge. Keywords = **horizontal** text in small pills.
+- **No** pre-drawn rows of **empty pill slots** — only as many pills/rows as there are lines of content.
+- **Compact** colored section headers — **not** a huge tinted box with one title line and empty space below inside the box.
+- Handle @tech_decoded_daily small on each slide.
+
+SLIDE 1/6 — Hook (full bleed)
+- Eyebrow: "DAY 5 OF LEARNING AI"
+- Title: "ALGORITHM VS MODEL"
+- Subtitle: "The recipe vs the cake"
+- **Three** short bullets (≤7 words each): "Procedure vs trained artifact" · "Train once, infer many times" · "Same idea, different roles"
+- Row of **4 chips**: training · weights · inference · product
+- Bottom strip: "Swipe → see how they differ"
+- Handle @tech_decoded_daily
+
+SLIDE 2/6 — Algorithm
+- Title: "WHAT IS AN ALGORITHM HERE?"
+- Left column bullets (4): step-by-step procedure · how to update weights during training · defined by researchers/engineers · same recipe, different ingredients each run
+- Right: **mini diagram** labeled: "Training loop" → adjust · evaluate · repeat
+- Footer band: "The algorithm is reusable logic — not the numbers inside the model"
+- Handle @tech_decoded_daily
+
+SLIDE 3/6 — Model
+- Title: "WHAT IS THE MODEL?"
+- **Two columns**, equal height: Left header **Artifact** — bullets: weights + architecture · maps inputs → outputs · versioned file or service · what you ship. Right header **Not the algorithm card** — one line: "The model is what you save after training"
+- Chip row: checkpoint · deploy · monitor
+- Handle @tech_decoded_daily
+
+SLIDE 4/6 — Training vs inference
+- Title: "TRAINING VS INFERENCE"
+- **Exactly four tiles, 2×2 — every tile filled:** Top-left **Training** — expensive · many iterations · lots of data · GPUs. Top-right **Inference** — cheaper per query · one forward pass · what users hit. Bottom-left **Goal** — make the model accurate enough. Bottom-right **Product** — latency · cost · reliability at inference
+- Handle @tech_decoded_daily
+
+SLIDE 5/6 — Takeaway
+- Title: "THE TAKEAWAY"
+- **Three wide bands stacked:** (1) **Train once** — heavy, offline, needs infra (2) **Infer often** — lightweight path per request (3) **Teams split work** — research trains · platform serves
+- Quote strip (small): "You train once; users hit inference forever."
+- Handle @tech_decoded_daily
+
+SLIDE 6/6 — Save + Day 6 tease
+- Title: "SAVE THIS FRAME"
+- Subtitle: "Tomorrow: ML in one diagram — learn a pattern, apply a pattern"
+- Dense recap line: Algorithm → train → model → infer → monitor
+- Full-width pill: "Follow for Day 6 · Learning AI in 100 days"
+- Handle @tech_decoded_daily
+
+SUGGESTED_CAPTION:
+Day 5 of Learning AI 📚
+
+Algorithm = the procedure (how we train). Model = the trained thing that answers users.
+
+Training is expensive; inference is what your product runs all day.
+
+Save this. Tomorrow: machine learning in one diagram.
+
+SUGGESTED_HASHTAGS:
+#LearningAI #AIForBeginners #MachineLearning #MLOps #TechEducation #100DaysOfAI #DeveloperEducation #Inference #Training
